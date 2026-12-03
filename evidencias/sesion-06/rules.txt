@@ -1,0 +1,18 @@
+A crea documento propio: HTTP 200
+A lee documento propio: HTTP 200
+A crea monto negativo: HTTP 403
+A crea tipo desconocido: HTTP 403
+B crea documento propio: HTTP 200
+B lee documento propio: HTTP 200
+B crea monto negativo: HTTP 403
+B crea tipo desconocido: HTTP 403
+A lee datos de B: HTTP 403
+B lee datos de A: HTTP 403
+Acceso anónimo: HTTP 403
+B edita datos de A: HTTP 403
+A cambia autor: HTTP 403
+A cambia fecha de creación: HTTP 403
+A elimina de forma lógica: HTTP 200
+A restaura el mismo documento: HTTP 200
+B elimina documento de A: HTTP 403
+A elimina su documento de prueba: HTTP 200

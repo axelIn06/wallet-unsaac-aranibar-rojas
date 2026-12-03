@@ -1,6 +1,3 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
-
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +25,15 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byTooltip('Nuevo movimiento'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Cancelar'));
+      await t.tap(find.text('Guardar'));
+      await t.pumpAndSettle();
+      expect(find.text('Escribe un título'), findsOneWidget);
+      await t.enterText(find.byType(TextFormField).at(0), 'Cuaderno');
+      await t.enterText(find.byType(TextFormField).at(1), '12,50');
+      await t.enterText(find.byType(TextFormField).at(2), 'Estudios');
+      await t.tap(find.text('Guardar'));
+      await t.pumpAndSettle();
+      expect(find.text('Movimientos · 8'), findsOneWidget);
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField).first, 'internet');
       await t.pumpAndSettle();
@@ -36,12 +41,16 @@ void main() {
       await t.enterText(find.byType(TextField).first, 'sin-coincidencias');
       await t.pumpAndSettle();
       expect(find.text('Sin movimientos para mostrar.'), findsOneWidget);
-      final wallet = t
-          .element(find.byType(TextField).first)
-          .read<WalletRepository>();
-      final write = wallet.softDelete('tx-001');
-      await t.pump(const Duration(seconds: 1));
-      await write;
+      await t.enterText(find.byType(TextField).first, 'internet');
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Acciones de Plan de internet'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Eliminar'));
+      await t.pumpAndSettle();
+      expect(find.text('¿Mover a la papelera?'), findsOneWidget);
+      await t.tap(find.widgetWithText(FilledButton, 'Eliminar'));
+      await t.pumpAndSettle();
+      expect(find.text('Sin movimientos para mostrar.'), findsOneWidget);
       router.go('/trash');
       await t.pumpAndSettle();
       await t.tap(find.byTooltip('Restaurar'));

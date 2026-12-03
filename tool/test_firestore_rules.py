@@ -60,6 +60,7 @@ def run():
         check(label + " crea documento propio", commit(token, write(uid, "prueba", fields, True)), 200)
         check(label + " lee documento propio", call(API + path(uid), token=token)[0], 200)
         check(label + " crea monto negativo", commit(token, write(uid, "invalido", dict(fields, amount={"integerValue": "-1"}), True)), 403)
+        check(label + " crea tipo desconocido", commit(token, write(uid, "tipo-invalido", dict(fields, type={"stringValue": "otro"}), True)), 403)
     check("A lee datos de B", call(API + path(b), token=token_a)[0], 403)
     check("B lee datos de A", call(API + path(a), token=token_b)[0], 403)
     check("Acceso anónimo", call(API + path(a))[0], 403)

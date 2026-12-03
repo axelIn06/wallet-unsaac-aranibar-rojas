@@ -1,0 +1,88 @@
+00:00 +0: loading test/balance_cubit_test.dart
+00:00 +0: test/balance_cubit_test.dart: Éxito emite carga y resultado
+00:00 +1: test/balance_cubit_test.dart: Una excepción emite carga y fallo
+00:00 +2: test/balance_cubit_test.dart: Reintentar vuelve al repositorio y recupera el saldo
+00:00 +3: test/balance_cubit_test.dart: Se ignora una segunda carga y un resultado posterior al cierre
+00:00 +4: test/theme_test.dart: Un valor ausente o corrupto inicia en sistema
+00:00 +5: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
+00:00 +6: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
+00:00 +7: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
+00:00 +8: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +9: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +10: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +11: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +12: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +13: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +14: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +15: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +16: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +17: test/movements_bloc_test.dart: Un fallo del repositorio revierte el alta optimista y recupera el saldo
+00:00 +18: test/movements_bloc_test.dart: Filtro all mantiene resumen y saldo
+00:00 +19: test/movements_bloc_test.dart: Filtro income mantiene resumen y saldo
+00:00 +20: test/movements_bloc_test.dart: Filtro expense mantiene resumen y saldo
+00:00 +21: test/movements_bloc_test.dart: Conserva el filtro al agregar
+00:00 +22: test/movements_bloc_test.dart: Alta y baja consecutivas conservan ambas escrituras
+00:00 +23: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
+00:00 +24: test/firestore/model_test.dart: Valores seguros en lectura incompleta
+00:00 +25: test/firestore/model_test.dart: Mes incluye inicio, excluye siguiente y ordena
+00:00 +26: test/firestore/model_test.dart: El stream emite estado inicial y cambio; papelera conserva ID
+00:00 +27: test/auth/auth_bloc_test.dart: El estado inicial espera al observador
+00:00 +28: test/auth/auth_bloc_test.dart: Un stream sin usuario conduce al acceso
+00:00 +29: test/auth/auth_bloc_test.dart: Restaura la identidad inicial del stream
+00:00 +30: test/auth/auth_bloc_test.dart: Acceso correcto emite carga y billetera
+00:00 +31: test/auth/auth_bloc_test.dart: Credenciales inválidas producen un mensaje genérico
+00:00 +32: test/auth/auth_validation_test.dart: Correo vacío o sin dominio válido se rechaza
+00:00 +33: test/auth/auth_validation_test.dart: Correo vacío o sin dominio válido se rechaza
+00:00 +34: test/auth/auth_bloc_test.dart: Registro duplicado informa el conflicto
+00:00 +35: test/auth/auth_validation_test.dart: Mínimo de seis caracteres y confirmación exacta
+00:00 +36: test/auth/auth_bloc_test.dart: Recuperación genérica para estudiante@unsaac.edu.pe
+00:00 +37: test/auth/auth_validation_test.dart: Traduce wrong-password
+00:00 +38: test/auth/auth_bloc_test.dart: Recuperación genérica para ausente@example.test
+00:00 +39: test/auth/auth_bloc_test.dart: Recuperación genérica para ausente@example.test
+00:00 +40: test/auth/auth_bloc_test.dart: Recuperación genérica para ausente@example.test
+00:00 +41: test/auth/auth_bloc_test.dart: Recuperación genérica para ausente@example.test
+00:00 +42: test/auth/auth_validation_test.dart: Traduce email-already-in-use
+00:00 +43: test/auth/auth_bloc_test.dart: Recuperación con fallo de red informa el error
+00:00 +44: test/auth/auth_bloc_test.dart: Recuperación con fallo de red informa el error
+00:00 +45: test/auth/auth_validation_test.dart: Traduce user-disabled
+00:00 +46: test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +47: test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +48: test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +49: test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +50: test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +51: test/auth/auth_bloc_test.dart: Un nombre vacío mantiene el perfil
+00:00 +52: test/auth/auth_bloc_test.dart: Cierre voluntario muestra su propio mensaje
+00:00 +53: test/auth/auth_bloc_test.dart: Cierre fallido conserva usuario y mensaje
+00:00 +54: test/auth/auth_bloc_test.dart: Pérdida externa de identidad se distingue del cierre
+00:00 +55: test/auth/auth_bloc_test.dart: Al reanudar, una sesión inválida vuelve al acceso
+00:00 +56: test/auth/auth_bloc_test.dart: Al reanudar sin conexión se conserva la identidad
+00:00 +57: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +58: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +59: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +60: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +61: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +62: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +63: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +64: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +65: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +66: test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
+00:01 +67: test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
+00:01 +68: test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
+00:01 +69: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:01 +70: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:01 +71: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:01 +72: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +73: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +74: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +75: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +76: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +77: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +78: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +79: test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +80: test/navigation_test.dart: Cierre desde el perfil
+00:02 +81: test/navigation_test.dart: Cierre desde el perfil
+00:02 +82: test/wallet_widget_test.dart: Un fallo de alta conserva lista y saldo hasta reintentar
+00:02 +83: test/navigation_test.dart: Expiración en perfil
+00:02 +84: test/wallet_widget_test.dart: Editar desde el menú actualiza el título y el saldo
+00:03 +85: test/wallet_widget_test.dart: Editar desde el menú actualiza el título y el saldo
+00:03 +86: All tests passed!

@@ -1,0 +1,15 @@
+Launching lib/main.dart on sdk gphone64 arm64 in debug mode...
+Running Gradle task 'assembleDebug'...                              4.4s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          940ms
+D/FlutterJNI( 8209): Beginning load of flutter...
+D/FlutterJNI( 8209): flutter (null) was loaded normally!
+I/flutter ( 8209): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer( 8209): Width is zero. 0,0
+D/FlutterRenderer( 8209): Width is zero. 0,0
+D/FlutterRenderer( 8209): Width is zero. 0,0
+D/FlutterJNI( 8209): Sending viewport metrics to the engine.
+Syncing files to device sdk gphone64 arm64...
+D/WindowLayoutComponentImpl( 8209): Register WindowLayoutInfoListener on Context=pe.edu.unsaac.wallet_unsaac.MainActivity@7d6793e, of which baseContext=android.app.ContextImpl@fe67216
+D/FlutterJNI( 8209): Sending viewport metrics to the engine.
+Syncing files to device sdk gphone64 arm64...                       34ms

@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}\definecolor{titulo}{HTML}{551620}\definecolor{rosa}{HTML}{F5EDEE}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}\fancyfoot[R]{\small Sesión 6 · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\foto}[3]{\begin{minipage}[t]{.48\linewidth}\centering\includegraphics[height=#1,keepaspectratio]{evidencias/#2}\captionof{figure}{#3}\end{minipage}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\begin{document}
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2cm]{evidencias/insignia.png}\hspace{1cm}\includegraphics[height=2cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 6\par}
+{\Large\bfseries\color{titulo} CRUD reactivo y estados de interfaz\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs\\
+Sesión 6 · miércoles 25 de noviembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 6\\Producto & CRUD reactivo y estados de interfaz\\Evaluación & D3 · tres retos de ampliación\\Modalidad & Individual\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 6\\Fecha del informe & 2 de diciembre de 2026\\Entrega & D3\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-06}
+\section{Resumen del trabajo}
+Wallet UNSAAC permite registrar ingresos y egresos, corregirlos y enviarlos a una papelera por usuario. El formulario valida título, categoría e importe antes de emitir el evento. El saldo se calcula en céntimos en el dominio. La lista escucha los cambios del repositorio y conserva la identidad de cada fila incluso después de una restauración. La práctica incluye tres ampliaciones y pruebas que recorren los controles de la interfaz.
+\newpage
+\section{Entorno y verificaciones}
+\subsection{Versiones y dependencias}
+Flutter 3.41.6, Dart 3.11.4, flutter\_bloc y cloud\_firestore 7.1.0. Android ejecutó la aplicación con Authentication y Firestore configurados para los emuladores locales del proyecto demo-wallet-unsaac. Las capturas provienen de widgets de la aplicación con datos de prueba reproducibles.
+\subsection{Comandos ejecutados}
+\tabla{Campo & Evidencia}{flutter analyze --no-pub & Análisis estático sin observaciones.\\flutter test --no-pub & 86 pruebas aprobadas. Incluyen dominios, eventos de BLoC, navegación y controles de la interfaz.\\python3 tool/test\_firestore\_rules.py & 18 comprobaciones de reglas contra el emulador, con dos identidades y solicitudes anónimas.\\flutter run en Android & Compilación, instalación y arranque del APK de depuración con AUTH\_EMULATOR=true.\\}
+\subsection{Estructura del proyecto}
+MovementEditor devuelve un movimiento validado. WalletHomePage emite el evento al MovementsBloc. El repositorio escribe en la colección de la cuenta autenticada y expone el resumen como stream. WalletSummary calcula los totales que se muestran en pantalla.
+\newpage
+\section{Reto 1 — Alta optimista y reversión}
+\subsection{Objetivo y alcance}
+Mostrar el movimiento mientras se guarda, sin conservar un saldo incorrecto si falla la escritura.
+\subsection{Diseño de la solución}
+El bloc toma una copia del resumen y el filtro antes de presentar la fila provisional. La interfaz señala que existe una operación pendiente.
+\subsection{Implementación}
+El formulario admite monto decimal con punto o coma. Al guardar, el bloc añade la fila por ID, marca isSaving y confirma el resultado del repositorio. Un fallo reconstruye el resumen anterior y activa el aviso de error.
+\subsection{Pruebas ejecutadas}
+La prueba del bloc fuerza un fallo al guardar un ID nuevo y compara el estado provisional y el resumen recuperado. La prueba de widget envía primero el formulario vacío y luego registra un egreso de S/ 12,50.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/formulario.png}\captionof{figure}{Formulario de alta con título, monto, categoría, tipo y fecha.}\end{center}
+\subsection{Dificultades y decisiones}
+Convertir la parte decimal a céntimos evita errores de redondeo al registrar el importe.
+\subsection{Autoevaluación}
+Formulario de alta con título, monto, categoría, tipo y fecha.
+\newpage
+\section{Reto 2 — Búsqueda y filtro}
+\subsection{Objetivo y alcance}
+Encontrar movimientos por título, categoría y tipo sin perder el saldo global.
+\subsection{Diseño de la solución}
+La búsqueda se aplica sobre los datos activos de la cuenta. Las opciones Todos, Ingresos y Egresos se combinan con el texto ingresado.
+\subsection{Implementación}
+La pantalla normaliza el texto y filtra las filas antes de construirlas con SliverList.builder. Cada fila utiliza el ID como clave estable. Esta búsqueda local no requiere un índice adicional en Firestore.
+\subsection{Pruebas ejecutadas}
+La consulta internet deja un solo movimiento en el conjunto de prueba. Una consulta sin coincidencias muestra el estado vacío. Las pruebas del bloc comprueban que seleccionar un tipo conserva el resumen y el saldo.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/busqueda.png}\captionof{figure}{El historial filtrado muestra Plan de internet y conserva el saldo total.}\end{center}
+\subsection{Dificultades y decisiones}
+Distinguir una búsqueda vacía de una consulta sin coincidencias permite volver a la lista completa borrando el texto.
+\subsection{Autoevaluación}
+El historial filtrado muestra Plan de internet y conserva el saldo total.
+\newpage
+\section{Reto 3 — Papelera y restauración}
+\subsection{Objetivo y alcance}
+Recuperar una baja conservando el identificador del movimiento.
+\subsection{Diseño de la solución}
+La confirmación evita una baja accidental. El repositorio registra deletedAt y separa los documentos retirados de la consulta de activos.
+\subsection{Implementación}
+La papelera escucha al repositorio. Restaurar envía MovementRestored con el ID original. El documento vuelve al historial y desaparece de la papelera.
+\subsection{Pruebas ejecutadas}
+La prueba de widget confirma la baja de Plan de internet, abre la papelera, toca Restaurar y localiza la fila recuperada por su clave tx-001. El verificador de reglas comprueba que otra cuenta no puede modificar ese documento.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/papelera.png}\captionof{figure}{La papelera identifica la fila y ofrece la acción Restaurar.}\end{center}
+\subsection{Dificultades y decisiones}
+Usar el mismo documento permite mantener la trazabilidad y evita duplicar el movimiento.
+\subsection{Autoevaluación}
+La papelera identifica la fila y ofrece la acción Restaurar.
+\newpage
+\section{Verificación de la entrega}
+\tabla{Campo & Evidencia}{CRUD por usuario & Alta y edición con formulario. Baja con confirmación y restauración por ID.\\Estados y saldo & Carga, datos, vacío y error. El saldo se calcula en WalletSummary.\\Lista y respuesta visual & Construcción diferida, claves por ID, indicador de guardado y reversión.\\Pruebas y seguridad & Análisis limpio, 86 pruebas Flutter y 18 controles de reglas en emulador.\\}
+\section{Conclusiones y aprendizajes}
+La prueba con error inducido demuestra por qué una actualización inmediata necesita guardar el saldo anterior. El ciclo completo de baja y restauración comprueba tanto el cambio visual como la identidad de la fila. Las reglas se verificaron por separado con dos usuarios para comprobar que el aislamiento también se aplica fuera de la interfaz.
+\section{Declaración de originalidad y uso de herramientas de IA}
+OpenAI Codex participó en la implementación, ejecución de pruebas, captura de la interfaz y redacción en LaTeX. La revisión personal y la defensa corresponden al estudiante.
+
+Firma: \rule{5cm}{.4pt}\hfill Fecha: \rule{3cm}{.4pt}
+\section{Referencias}
+Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{CRUD reactivo y estados de interfaz}. Guía de aplicación y material de la sesión 6. Desarrollo de Software II.
+\section*{Anexo A. Lista de verificación}
+Proyecto, registros de prueba, fuente LaTeX y PDF incluidos. Firma y presentación en aula virtual pendientes.
+\end{document}

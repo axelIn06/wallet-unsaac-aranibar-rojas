@@ -1,3 +1,27 @@
+# Wallet UNSAAC · Sesión 06 · CRUD reactivo y estados de interfaz
+
+[Informe LaTeX, PDF y capturas](informe/sesion-06/) · [Registros de verificación](evidencias/sesion-06/).
+
+Wallet UNSAAC permite registrar ingresos y egresos, corregirlos y enviarlos a una papelera por usuario. El formulario valida título, categoría e importe antes de emitir el evento. El saldo se calcula en céntimos en el dominio. La lista escucha los cambios del repositorio y conserva la identidad de cada fila incluso después de una restauración. La práctica incluye tres ampliaciones y pruebas que recorren los controles de la interfaz.
+
+- **CRUD por usuario**. Alta y edición con formulario. Baja con confirmación y restauración por ID.
+- **Estados y saldo**. Carga, datos, vacío y error. El saldo se calcula en WalletSummary.
+- **Lista y respuesta visual**. Construcción diferida, claves por ID, indicador de guardado y reversión.
+- **Pruebas y seguridad**. Análisis limpio, 86 pruebas Flutter y 18 controles de reglas en emulador.
+
+Flutter 3.41.6, Dart 3.11.4, flutter_bloc y cloud_firestore 7.1.0. Android ejecutó la aplicación con Authentication y Firestore configurados para los emuladores locales del proyecto demo-wallet-unsaac. Las capturas provienen de widgets de la aplicación con datos de prueba reproducibles.
+
+**Reto 1 — Alta optimista y reversión**. El formulario admite monto decimal con punto o coma. Al guardar, el bloc añade la fila por ID, marca isSaving y confirma el resultado del repositorio. Un fallo reconstruye el resumen anterior y activa el aviso de error. La prueba del bloc fuerza un fallo al guardar un ID nuevo y compara el estado provisional y el resumen recuperado. La prueba de widget envía primero el formulario vacío y luego registra un egreso de S/ 12,50.
+
+**Reto 2 — Búsqueda y filtro**. La pantalla normaliza el texto y filtra las filas antes de construirlas con SliverList.builder. Cada fila utiliza el ID como clave estable. Esta búsqueda local no requiere un índice adicional en Firestore. La consulta internet deja un solo movimiento en el conjunto de prueba. Una consulta sin coincidencias muestra el estado vacío. Las pruebas del bloc comprueban que seleccionar un tipo conserva el resumen y el saldo.
+
+**Reto 3 — Papelera y restauración**. La papelera escucha al repositorio. Restaurar envía MovementRestored con el ID original. El documento vuelve al historial y desaparece de la papelera. La prueba de widget confirma la baja de Plan de internet, abre la papelera, toca Restaurar y localiza la fila recuperada por su clave tx-001. El verificador de reglas comprueba que otra cuenta no puede modificar ese documento.
+
+### Reglas de Firestore
+Las operaciones se ejecutaron en los emuladores oficiales sobre `users/{uid}/transactions/{txId}`. A y B pueden gestionar sus movimientos. Las escrituras con tipo desconocido, monto negativo o autor modificado se deniegan. [Registro completo](evidencias/sesion-06/rules.txt).
+
+![Verificación de reglas](informe/sesion-05/evidencias/reglas.png)
+
 # Wallet UNSAAC · Sesión 05 · Datos por usuario con Cloud Firestore
 
 [Informe LaTeX, PDF y capturas](informe/sesion-05/) · [Registros de verificación](evidencias/sesion-05/).
