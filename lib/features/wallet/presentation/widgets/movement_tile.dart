@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -23,6 +24,8 @@ class MovementTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final sign = income ? '+' : '−';
     return ListTile(
+      onTap: () =>
+          context.pushNamed('movement', pathParameters: {'id': movement.id}),
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       leading: CircleAvatar(
         backgroundColor: colors.secondaryContainer,

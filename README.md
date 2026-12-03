@@ -1,3 +1,22 @@
+# Wallet UNSAAC · Sesión 04 · Navegación protegida con GoRouter
+
+[Informe LaTeX, PDF y capturas](informe/sesion-04/) · [Registros de verificación](evidencias/sesion-04/).
+
+La billetera conserva la autenticación de la sesión anterior y decide qué pantalla mostrar a partir de la URL y del usuario activo. Un enlace externo puede abrir el detalle de un movimiento. El mismo destino conduce al acceso cuando todavía no existe una sesión. Los formularios mantienen los datos durante una operación de autenticación pendiente. Inicio, perfil y ajustes conservan sus propias pilas de navegación. La matriz de pruebas cubre accesos públicos y privados, parámetros inexistentes y pérdida de identidad durante la navegación. La comprobación de la rama de ajustes vuelve a la pestaña después de visitar el perfil para verificar que conserva la sección seleccionada.
+
+- **Acceso público**. Login y registro disponibles sin sesión; con identidad conducen a Inicio.
+- **Acceso privado**. Inicio, perfil, ajustes y detalle requieren identidad.
+- **Ruta desconocida**. Página de error con retorno al inicio.
+- **Persistencia**. La identidad la restaura el SDK verificado en la sesión 03.
+
+Flutter 3.41.6 y Dart 3.11.4. GoRouter 17.5.0 es compatible con el SDK instalado. La serie 18 indicada en la guía requiere Dart 3.12.
+
+**Reto 1 — Enlace profundo**. El destino /movement/:id busca el documento por ID y permite volver a la pantalla anterior. El enlace de prueba es wallet://app/movement/tx-001. La suite abre la URL con y sin sesión y comprueba el título del movimiento.
+
+**Reto 2 — Sesión expirada**. El guardián devuelve /login para una ruta privada sin identidad. Firebase administra los tokens. El cliente conserva únicamente los datos de presentación. Una prueba abre el perfil, emite la pérdida de sesión y comprueba el destino y el aviso. Otra confirma la salida voluntaria.
+
+**Reto 3 — Ajustes con parámetros**. goNamed abre /settings/apariencia. El parámetro desconocido se representa mediante un mensaje explícito. Las pruebas vuelven a Ajustes después de visitar Perfil y comprueban la ruta conservada y el caso inválido.
+
 # Wallet UNSAAC · Sesión 3
 
 **Avance de D2.** Registro, acceso, cierre y restauración de sesión con Firebase Authentication, más recuperación de contraseña, edición del nombre y expiración. La billetera conserva las funciones de la sesión 2. Autor del entregable: Axel Barnaby Aranibar Rojas, código 220547. [Informe de la sesión 3 y capturas](informe/sesion-03/).

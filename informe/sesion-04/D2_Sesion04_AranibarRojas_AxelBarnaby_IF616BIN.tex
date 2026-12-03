@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}\definecolor{titulo}{HTML}{551620}\definecolor{rosa}{HTML}{F5EDEE}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}\fancyfoot[R]{\small Sesión 4 · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\foto}[3]{\begin{minipage}[t]{.48\linewidth}\centering\includegraphics[height=#1,keepaspectratio]{evidencias/#2}\captionof{figure}{#3}\end{minipage}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\begin{document}
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2cm]{evidencias/insignia.png}\hspace{1cm}\includegraphics[height=2cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 4\par}
+{\Large\bfseries\color{titulo} Navegación protegida con GoRouter\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs\\
+Sesión 4 · miércoles 18 de noviembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 4\\Producto & Navegación protegida con GoRouter\\Evaluación & D2 · tres retos de ampliación\\Modalidad & Individual\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 4\\Fecha del informe & 2 de diciembre de 2026\\Entrega & D2\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-04}
+\section{Resumen del trabajo}
+La billetera conserva la autenticación de la sesión anterior y decide qué pantalla mostrar a partir de la URL y del usuario activo. Un enlace externo puede abrir el detalle de un movimiento. El mismo destino conduce al acceso cuando todavía no existe una sesión. Los formularios mantienen los datos durante una operación de autenticación pendiente. Inicio, perfil y ajustes conservan sus propias pilas de navegación. La matriz de pruebas cubre accesos públicos y privados, parámetros inexistentes y pérdida de identidad durante la navegación. La comprobación de la rama de ajustes vuelve a la pestaña después de visitar el perfil para verificar que conserva la sección seleccionada.
+\newpage
+\section{Entorno y verificaciones}
+\subsection{Versiones y dependencias}
+Flutter 3.41.6 y Dart 3.11.4. GoRouter 17.5.0 es compatible con el SDK instalado. La serie 18 indicada en la guía requiere Dart 3.12.
+\subsection{Comandos ejecutados}
+\tabla{Campo & Evidencia}{flutter pub add go\_router & Dependencia compatible resuelta.\\flutter test & 80 pruebas aprobadas; nueve son de navegación.\\flutter analyze & Sin observaciones.\\flutter build apk --debug & APK Android generado.\\}
+\subsection{Estructura del proyecto}
+lib/navigation/wallet\_router.dart contiene las rutas, el guardián y las tres ramas. La identidad procede de AuthBloc; las entidades y los repositorios permanecen en la capa de dominio.
+\newpage
+\section{Reto 1 — Enlace profundo}
+\subsection{Objetivo y alcance}
+Abrir el detalle tx-001 desde una URL externa.
+\subsection{Diseño de la solución}
+El manifiesto registra el esquema wallet y el host app. La ruta del detalle exige sesión.
+\subsection{Implementación}
+El destino /movement/:id busca el documento por ID y permite volver a la pantalla anterior. El enlace de prueba es wallet://app/movement/tx-001.
+\subsection{Pruebas ejecutadas}
+La suite abre la URL con y sin sesión y comprueba el título del movimiento.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/detalle.png}\captionof{figure}{La ruta tx-001 presenta el plan de internet de la semilla.}\end{center}
+\subsection{Dificultades y decisiones}
+Un arranque en frío puede recibir el enlace antes que el SDK restaure la identidad. Se conserva temporalmente el destino durante la espera.
+\subsection{Autoevaluación}
+La ruta tx-001 presenta el plan de internet de la semilla.
+\newpage
+\section{Reto 2 — Sesión expirada}
+\subsection{Objetivo y alcance}
+Retirar el perfil cuando desaparezca la identidad.
+\subsection{Diseño de la solución}
+El enrutador observa el flujo de AuthBloc mediante refreshListenable. El listener de presentación comunica el motivo de la salida.
+\subsection{Implementación}
+El guardián devuelve /login para una ruta privada sin identidad. Firebase administra los tokens. El cliente conserva únicamente los datos de presentación.
+\subsection{Pruebas ejecutadas}
+Una prueba abre el perfil, emite la pérdida de sesión y comprueba el destino y el aviso. Otra confirma la salida voluntaria.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/expirada.png}\captionof{figure}{El acceso informa que la sesión expiró.}\end{center}
+\subsection{Dificultades y decisiones}
+La autorización de los datos corresponde al backend. El guardián protege la navegación de la interfaz.
+\subsection{Autoevaluación}
+El acceso informa que la sesión expiró.
+\newpage
+\section{Reto 3 — Ajustes con parámetros}
+\subsection{Objetivo y alcance}
+Añadir una tercera rama con una sección navegable.
+\subsection{Diseño de la solución}
+StatefulShellRoute.indexedStack conserva las tres ramas al cambiar de pestaña.
+\subsection{Implementación}
+goNamed abre /settings/apariencia. El parámetro desconocido se representa mediante un mensaje explícito.
+\subsection{Pruebas ejecutadas}
+Las pruebas vuelven a Ajustes después de visitar Perfil y comprueban la ruta conservada y el caso inválido.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/ajustes.png}\captionof{figure}{La sección Apariencia permite cambiar el tema desde la tercera rama.}\end{center}
+\subsection{Dificultades y decisiones}
+El router se crea una vez y libera la suscripción al desmontarse. Recrearlo al cambiar el tema perdería la pila.
+\subsection{Autoevaluación}
+La sección Apariencia permite cambiar el tema desde la tercera rama.
+\newpage
+\section{Verificación de la entrega}
+\tabla{Campo & Evidencia}{Acceso público & Login y registro disponibles sin sesión; con identidad conducen a Inicio.\\Acceso privado & Inicio, perfil, ajustes y detalle requieren identidad.\\Ruta desconocida & Página de error con retorno al inicio.\\Persistencia & La identidad la restaura el SDK verificado en la sesión 03.\\}
+\section{Conclusiones y aprendizajes}
+La misma política de acceso gobierna enlaces y pestañas. Las pruebas de URL verifican el destino efectivo, y la prueba de expiración demuestra que una pantalla privada deja de estar disponible al perder la sesión.
+\section{Declaración de originalidad y uso de herramientas de IA}
+OpenAI Codex participó en la implementación, ejecución de pruebas, captura de la interfaz y redacción en LaTeX. La revisión personal y la defensa corresponden al estudiante.
+
+Firma: \rule{5cm}{.4pt}\hfill Fecha: \rule{3cm}{.4pt}
+\section{Referencias}
+Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{Navegación protegida con GoRouter}. Guía de aplicación y material de la sesión 4. Desarrollo de Software II.
+\section*{Anexo A. Lista de verificación}
+Proyecto, registros de prueba, fuente LaTeX y PDF incluidos. Firma y presentación en aula virtual pendientes.
+\end{document}

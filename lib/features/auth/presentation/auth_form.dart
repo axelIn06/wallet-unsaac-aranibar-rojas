@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'auth_bloc.dart';
@@ -18,8 +19,8 @@ class AuthValidators {
 enum _FormMode { login, register, reset }
 
 class AuthForm extends StatefulWidget {
-  const AuthForm({super.key, required this.local});
-  final bool local;
+  const AuthForm({super.key, required this.local, this.register = false});
+  final bool local, register;
   @override
   State<AuthForm> createState() => _AuthFormState();
 }
@@ -29,7 +30,7 @@ class _AuthFormState extends State<AuthForm> {
   final _email = TextEditingController(),
       _password = TextEditingController(),
       _confirmation = TextEditingController();
-  _FormMode mode = _FormMode.login;
+  late _FormMode mode = widget.register ? _FormMode.register : _FormMode.login;
   @override
   void dispose() {
     _email.dispose();
@@ -155,14 +156,20 @@ class _AuthFormState extends State<AuthForm> {
                           OutlinedButton(
                             onPressed: busy
                                 ? null
-                                : () => change(_FormMode.register),
+                                : () => context.goNamed('register'),
                             child: const Text('Registrarme'),
                           ),
                         ] else
                           TextButton(
                             onPressed: busy
                                 ? null
-                                : () => change(_FormMode.login),
+                                : () {
+                                    if (widget.register) {
+                                      context.goNamed('login');
+                                    } else {
+                                      change(_FormMode.login);
+                                    }
+                                  },
                             child: const Text('Volver al acceso'),
                           ),
                       ],

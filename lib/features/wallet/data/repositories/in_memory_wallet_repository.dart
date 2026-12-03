@@ -66,7 +66,7 @@ class InMemoryWalletRepository implements WalletRepository {
 
   static final _demo = [
     Movement(
-      "demo-1",
+      "tx-001",
       'Plan de internet',
       'Servicios',
       DateTime(2026, 11, 7),
