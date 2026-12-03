@@ -1,3 +1,22 @@
+# Wallet UNSAAC · Sesión 05 · Datos por usuario con Cloud Firestore
+
+[Informe LaTeX, PDF y capturas](informe/sesion-05/) · [Registros de verificación](evidencias/sesion-05/).
+
+La sesión introduce una colección de movimientos para cada cuenta. La aplicación obtiene el UID de Firebase Authentication al construir el repositorio y utiliza el identificador del documento como identidad del movimiento. Un libro reactivo permite consultar todos los activos o elegir un mes. La interfaz muestra espera, datos, ausencia de resultados y error. La papelera conserva los movimientos retirados y permite reconstruirlos con su ID original. La verificación combina pruebas del modelo con solicitudes de dos cuentas independientes al emulador oficial. Se comprobó que cada titular puede operar sobre sus datos y que el servidor rechaza lecturas cruzadas, montos negativos y alteraciones de autoría.
+
+- **Modelo**. title, category y type son cadenas; amount es numérico positivo y date es Timestamp. El ID pertenece al documento.
+- **Caché**. El SDK Android conserva lecturas en caché. Una escritura local pendiente puede revertirse si el servidor la rechaza.
+- **Aislamiento**. A y B leen sus propios documentos; se deniega el acceso cruzado y anónimo.
+- **Publicación**. Reglas e índices incluidos. Pruebas de reglas ejecutadas en el emulador. El despliegue en un proyecto personal sigue pendiente.
+
+Flutter 3.41.6, cloud_firestore 7.1.0, Firebase Authentication y Firestore Emulator. Proyecto de pruebas demo-wallet-unsaac. Las pruebas de permisos utilizan tokens de usuarios del emulador.
+
+**Reto 1 — Consulta mensual**. watchMonth filtra deletedAt nulo y aplica dos condiciones sobre date. firestore.indexes.json declara deletedAt ascendente y date descendente. Una prueba usa diciembre y el primero de enero para comprobar tanto el cambio de año como el orden.
+
+**Reto 2 — Borrado lógico**. watchSummary consulta activos y watchTrash devuelve los retirados. La ruta de papelera muestra su identificador. La prueba comprueba la transición de un elemento a cero y encuentra después el mismo ID en la papelera.
+
+**Reto 3 — Auditoría de escrituras**. El repositorio usa marcas del servidor y las reglas comprueban campos permitidos, tipos y propietario. El emulador denegó modificar createdBy y createdAt, y aceptó la baja lógica y la restauración por el titular.
+
 # Wallet UNSAAC · Sesión 04 · Navegación protegida con GoRouter
 
 [Informe LaTeX, PDF y capturas](informe/sesion-04/) · [Registros de verificación](evidencias/sesion-04/).
@@ -114,3 +133,5 @@ AuthStarted escucha authStateChanges, incluida la emisión inicial. AuthGate man
 Se utilizó OpenAI Codex para implementar, probar y documentar la práctica. La declaración de IA y el espacio de firma están en el informe.
 
 Para recompilar el informe desde `informe/sesion-03/`, ejecutar dos veces `pdflatex D2_Parcial_AranibarRojas_AxelBarnaby_IF616BIN.tex`. La carpeta contiene todas las imágenes necesarias.
+
+**Firestore y Authentication juntos.** Desde la raíz ejecutar \`firebase emulators:start --project demo-wallet-unsaac --only auth,firestore\` y después \`flutter run --dart-define=AUTH_EMULATOR=true\`. Abrir Ajustes → Libro de movimientos. Para repetir la matriz A/B ejecutar \`python3 tool/test_firestore_rules.py\`. Para el proyecto personal, revisar las reglas actuales y desplegar los archivos con \`firebase deploy --only firestore:rules,firestore:indexes --project ID_DEL_PROYECTO\`. La publicación en nube está pendiente.

@@ -1,0 +1,5 @@
+Running Gradle task 'assembleDebug'...
+Note: /Users/axel/.pub-cache/hosted/pub.dev/cloud_firestore-7.1.0/android/src/main/java/io/flutter/plugins/firebase/firestore/utils/PipelineStageHandlers.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Running Gradle task 'assembleDebug'...                             45.5s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk

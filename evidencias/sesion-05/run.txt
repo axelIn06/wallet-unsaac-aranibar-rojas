@@ -1,0 +1,15 @@
+Launching lib/main.dart on sdk gphone64 arm64 in debug mode...
+Running Gradle task 'assembleDebug'...                              5.7s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        2,587ms
+D/FlutterJNI( 7899): Beginning load of flutter...
+D/FlutterJNI( 7899): flutter (null) was loaded normally!
+I/flutter ( 7899): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer( 7899): Width is zero. 0,0
+D/FlutterRenderer( 7899): Width is zero. 0,0
+D/FlutterRenderer( 7899): Width is zero. 0,0
+D/FlutterJNI( 7899): Sending viewport metrics to the engine.
+D/FlutterJNI( 7899): Sending viewport metrics to the engine.
+Syncing files to device sdk gphone64 arm64...
+I/flutter ( 7899): Mapping Auth Emulator host "localhost" to "10.0.2.2".
+Syncing files to device sdk gphone64 arm64...                       24ms
