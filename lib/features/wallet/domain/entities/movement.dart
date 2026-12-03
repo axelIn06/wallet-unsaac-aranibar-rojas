@@ -9,9 +9,15 @@ class Movement extends Equatable {
     this.category,
     this.date,
     this.cents,
-    this.type,
-  );
+    this.type, {
+    this.deletedAt,
+    this.createdBy,
+    this.createdAt,
+    this.updatedAt,
+  });
 
+  final DateTime? deletedAt, createdAt, updatedAt;
+  final String? createdBy;
   final String id;
   final String description;
   final String category;
@@ -25,6 +31,8 @@ class Movement extends Equatable {
     DateTime? date,
     int? cents,
     MovementType? type,
+    DateTime? deletedAt,
+    bool restore = false,
   }) => Movement(
     id,
     description ?? this.description,
@@ -32,8 +40,23 @@ class Movement extends Equatable {
     date ?? this.date,
     cents ?? this.cents,
     type ?? this.type,
+    deletedAt: restore ? null : deletedAt ?? this.deletedAt,
+    createdBy: createdBy,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
   );
 
   @override
-  List<Object> get props => [id, description, category, date, cents, type];
+  List<Object?> get props => [
+    id,
+    description,
+    category,
+    date,
+    cents,
+    type,
+    deletedAt,
+    createdBy,
+    createdAt,
+    updatedAt,
+  ];
 }

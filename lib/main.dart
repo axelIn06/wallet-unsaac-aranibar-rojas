@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'features/wallet/data/repositories/firestore_wallet_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'core/config/firebase_status.dart';
@@ -44,6 +46,10 @@ Future<void> main() async {
   if (emulator) {
     await auth!.useAuthEmulator('localhost', 9099);
   }
+  final db = auth == null ? null : FirebaseFirestore.instanceFor(app: auth.app);
+  if (emulator) {
+    db!.useFirestoreEmulator('10.0.2.2', 8080, automaticHostMapping: false);
+  }
   runApp(
     WalletApp(
       firebaseStatus: isFirebase ? FirebaseStatus.connected : firebaseStatus,
@@ -52,13 +58,15 @@ Future<void> main() async {
           : FirebaseAuthRepository(auth),
       preferences: preferences,
       initialMode: preferences.loadMode(),
-      createWalletRepository: () => InMemoryWalletRepository(
-        failFirstLoad: evidenceMode,
-        failFirstAdd: const bool.fromEnvironment('DEMO_FALLO_ALTA'),
-        latency: evidenceMode
-            ? const Duration(seconds: 10)
-            : const Duration(milliseconds: 650),
-      ),
+      createWalletRepository: () => db != null
+          ? FirestoreWalletRepository(db, auth!.currentUser!.uid)
+          : InMemoryWalletRepository(
+              failFirstLoad: evidenceMode,
+              failFirstAdd: const bool.fromEnvironment('DEMO_FALLO_ALTA'),
+              latency: evidenceMode
+                  ? const Duration(seconds: 10)
+                  : const Duration(milliseconds: 650),
+            ),
     ),
   );
 }

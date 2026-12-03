@@ -1,3 +1,5 @@
+import '../features/wallet/presentation/pages/trash_page.dart';
+import '../features/wallet/presentation/pages/ledger_page.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,6 +78,7 @@ class _WalletRouterState extends State<WalletRouter>
         ),
       ),
       routes: [
+        GoRoute(path:'/trash',builder:(_,_)=>const TrashPage()),
         GoRoute(
           path: '/splash',
           builder: (_, _) =>
@@ -162,20 +165,30 @@ class _WalletRouterState extends State<WalletRouter>
                   path: '/settings',
                   builder: (c, s) => _page(
                     'Ajustes de cuenta',
-                    ListTile(
-                      title: const Text('Apariencia'),
-                      onTap: () => c.goNamed(
-                        'section',
-                        pathParameters: {'section': 'apariencia'},
-                      ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ListTile(
+                          title: const Text('Libro de movimientos'),
+                          onTap: () => c.go('/settings/libro'),
+                        ),
+                        ListTile(
+                          title: const Text('Apariencia'),
+                          onTap: () => c.goNamed(
+                            'section',
+                            pathParameters: {'section': 'apariencia'},
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   routes: [
                     GoRoute(
                       name: 'section',
                       path: ':section',
-                      builder: (c, s) =>
-                          s.pathParameters['section'] == 'apariencia'
+                      builder: (c, s) => s.pathParameters['section'] == 'libro'
+                          ? const LedgerPage()
+                          : s.pathParameters['section'] == 'apariencia'
                           ? _page(
                               'Apariencia',
                               TextButton(

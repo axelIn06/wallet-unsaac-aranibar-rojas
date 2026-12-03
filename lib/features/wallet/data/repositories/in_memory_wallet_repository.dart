@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../domain/entities/movement.dart';
 import '../../domain/entities/wallet_summary.dart';
 import '../../domain/repositories/wallet_repository.dart';
@@ -13,6 +14,40 @@ class InMemoryWalletRepository implements WalletRepository {
        _failNextLoad = failFirstLoad;
 
   final List<Movement> _items;
+  final _changes = StreamController<void>.broadcast(sync: true);
+  WalletSummary get _active =>
+      WalletSummary(_items.where((m) => m.deletedAt == null));
+  Stream<T> _watch<T>(T Function() read) => Stream.multi((sink) {
+    final sub = _changes.stream.listen((_) => sink.addSync(read()));
+    sink.addSync(read());
+    sink.onCancel = sub.cancel;
+  });
+  @override
+  Stream<WalletSummary> watchSummary() => _watch(() => _active);
+  @override
+  Stream<WalletSummary> watchMonth(DateTime month) => _watch(() {
+    final rows =
+        _active.movements
+            .where(
+              (m) => m.date.year == month.year && m.date.month == month.month,
+            )
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return WalletSummary(rows);
+  });
+  @override
+  Stream<List<Movement>> watchTrash() =>
+      _watch(() => List.unmodifiable(_items.where((m) => m.deletedAt != null)));
+  @override
+  Future<WalletSummary> softDelete(String id) => removeMovement(id);
+  @override
+  Future<WalletSummary> restore(String id) async {
+    final index = _items.indexWhere((m) => m.id == id);
+    if (index >= 0) _items[index] = _items[index].copyWith(restore: true);
+    _changes.add(null);
+    return _active;
+  }
+
   final Duration latency;
   bool _failNextLoad;
   bool _failNextAdd;
@@ -24,7 +59,7 @@ class InMemoryWalletRepository implements WalletRepository {
       _failNextLoad = false;
       throw Exception('Fallo simulado para la evidencia del reto 3.');
     }
-    return WalletSummary(_items);
+    return _active;
   }
 
   @override
@@ -38,21 +73,29 @@ class InMemoryWalletRepository implements WalletRepository {
       throw StateError('Identificador repetido');
     }
     _items.insert(0, movement);
-    return WalletSummary(_items);
+    _changes.add(null);
+    return _active;
   }
 
   @override
   Future<WalletSummary> removeMovement(String id) async {
     await Future<void>.delayed(latency);
-    _items.removeWhere((item) => item.id == id);
-    return WalletSummary(_items);
+    final i = _items.indexWhere((m) => m.id == id);
+    if (i >= 0) _items[i] = _items[i].copyWith(deletedAt: DateTime.now());
+    _changes.add(null);
+    return _active;
   }
 
   @override
   Future<WalletSummary> clearMovements() async {
     await Future<void>.delayed(latency);
-    _items.clear();
-    return WalletSummary(_items);
+    for (var i = 0; i < _items.length; i++) {
+      if (_items[i].deletedAt == null) {
+        _items[i] = _items[i].copyWith(deletedAt: DateTime.now());
+      }
+    }
+    _changes.add(null);
+    return _active;
   }
 
   @override
@@ -61,7 +104,8 @@ class InMemoryWalletRepository implements WalletRepository {
     final index = _items.indexWhere((item) => item.id == movement.id);
     if (index < 0) throw StateError('Movimiento inexistente');
     _items[index] = movement;
-    return WalletSummary(_items);
+    _changes.add(null);
+    return _active;
   }
 
   static final _demo = [
