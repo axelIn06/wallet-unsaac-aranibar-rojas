@@ -51,7 +51,7 @@ La sesión introduce una colección de movimientos para cada cuenta. La aplicaci
 \subsection{Versiones y dependencias}
 Flutter 3.41.6, cloud\_firestore 7.1.0, Firebase Authentication y Firestore Emulator. Proyecto de pruebas demo-wallet-unsaac. Las pruebas de permisos utilizan tokens de usuarios del emulador.
 \subsection{Comandos ejecutados}
-\tabla{Campo & Evidencia}{flutter test & 84 pruebas aprobadas durante el desarrollo.\\flutter analyze & Análisis sin observaciones en la revisión probada.\\flutter build apk --debug & APK generado. El primer arranque emulado reveló un error de instancia predeterminada. Se corrigió en main.dart; queda por repetir la ejecución.\\python3 tool/test\_firestore\_rules.py & 16 comprobaciones de seguridad con respuestas HTTP contrastadas.\\}
+\tabla{Campo & Evidencia}{flutter test & 84 pruebas aprobadas durante el desarrollo.\\flutter analyze & Análisis sin observaciones en la revisión probada.\\flutter build apk --debug & APK instalado y ejecutado en el emulador Android. El registro confirma la conexión configurada de Auth con 10.0.2.2 y el arranque sin la excepción de instancia predeterminada.\\python3 tool/test\_firestore\_rules.py & 16 comprobaciones de seguridad con respuestas HTTP contrastadas.\\}
 \subsection{Estructura del proyecto}
 Movimiento y WalletSummary son entidades de dominio. MovementMapper convierte soles a céntimos y Timestamp a DateTime. FirestoreWalletRepository limita su ruta a users/{uid}/movements. LedgerPage consume el flujo mediante StreamBuilder.
 \newpage
