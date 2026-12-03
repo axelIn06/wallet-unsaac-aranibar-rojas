@@ -32,7 +32,7 @@ class MovementMapper {
 
 class FirestoreWalletRepository implements WalletRepository {
   FirestoreWalletRepository(FirebaseFirestore db, this.uid)
-    : rows = db.collection('users').doc(uid).collection('movements');
+    : rows = db.collection('users').doc(uid).collection('transactions');
   final String uid;
   final CollectionReference<Map<String, dynamic>> rows;
   Query<Map<String, dynamic>> get active =>
