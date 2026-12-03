@@ -1,0 +1,26 @@
+Launching lib/main.dart on sdk gphone64 arm64 in debug mode...
+Running Gradle task 'assembleDebug'...                              8.8s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        2,228ms
+D/FlutterJNI( 7484): Beginning load of flutter...
+D/FlutterJNI( 7484): flutter (null) was loaded normally!
+I/flutter ( 7484): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer( 7484): Width is zero. 0,0
+D/FlutterRenderer( 7484): Width is zero. 0,0
+D/FlutterRenderer( 7484): Width is zero. 0,0
+D/FlutterJNI( 7484): Sending viewport metrics to the engine.
+D/FlutterJNI( 7484): Sending viewport metrics to the engine.
+I/FirebaseApp( 7484): Device unlocked: initializing all Firebase APIs for app demo-wallet-unsaac
+Syncing files to device sdk gphone64 arm64...
+I/flutter ( 7484): Mapping Auth Emulator host "localhost" to "10.0.2.2".
+E/flutter ( 7484): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: [core/no-app] No Firebase App '[DEFAULT]' has been created - call Firebase.initializeApp()
+E/flutter ( 7484): #0      MethodChannelFirebase.app (package:firebase_core_platform_interface/src/method_channel/method_channel_firebase.dart:191:5)
+E/flutter ( 7484): #1      Firebase.app (package:firebase_core/src/firebase.dart:92:41)
+E/flutter ( 7484): #2      FirebaseFirestorePlatform.instance (package:cloud_firestore_platform_interface/src/platform_interface/platform_interface_firestore.dart:54:23)
+E/flutter ( 7484): #3      new FirebaseFirestorePlatform.instanceFor (package:cloud_firestore_platform_interface/src/platform_interface/platform_interface_firestore.dart:44:38)
+E/flutter ( 7484): #4      FirebaseFirestore._delegate (package:cloud_firestore/src/firestore.dart:59:67)
+E/flutter ( 7484): #5      FirebaseFirestore.useFirestoreEmulator (package:cloud_firestore/src/firestore.dart:152:7)
+E/flutter ( 7484): #6      main (package:wallet_unsaac/main.dart:51:9)
+E/flutter ( 7484): <asynchronous suspension>
+E/flutter ( 7484):
+Syncing files to device sdk gphone64 arm64...                       42ms

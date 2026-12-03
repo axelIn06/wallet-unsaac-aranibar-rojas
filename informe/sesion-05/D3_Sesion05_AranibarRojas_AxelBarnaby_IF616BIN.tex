@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}\definecolor{titulo}{HTML}{551620}\definecolor{rosa}{HTML}{F5EDEE}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}\fancyfoot[R]{\small Sesión 5 · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\foto}[3]{\begin{minipage}[t]{.48\linewidth}\centering\includegraphics[height=#1,keepaspectratio]{evidencias/#2}\captionof{figure}{#3}\end{minipage}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\begin{document}
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2cm]{evidencias/insignia.png}\hspace{1cm}\includegraphics[height=2cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 5\par}
+{\Large\bfseries\color{titulo} Datos por usuario con Cloud Firestore\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs\\
+Sesión 5 · lunes 23 de noviembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 5\\Producto & Datos por usuario con Cloud Firestore\\Evaluación & D3 parcial · tres retos de ampliación\\Modalidad & Individual\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 5\\Fecha del informe & 2 de diciembre de 2026\\Entrega & D3 parcial\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-05}
+\section{Resumen del trabajo}
+La sesión introduce una colección de movimientos para cada cuenta. La aplicación obtiene el UID de Firebase Authentication al construir el repositorio y utiliza el identificador del documento como identidad del movimiento. Un libro reactivo permite consultar todos los activos o elegir un mes. La interfaz muestra espera, datos, ausencia de resultados y error. La papelera conserva los movimientos retirados y permite reconstruirlos con su ID original. La verificación combina pruebas del modelo con solicitudes de dos cuentas independientes al emulador oficial. Se comprobó que cada titular puede operar sobre sus datos y que el servidor rechaza lecturas cruzadas, montos negativos y alteraciones de autoría.
+\newpage
+\section{Entorno y verificaciones}
+\subsection{Versiones y dependencias}
+Flutter 3.41.6, cloud\_firestore 7.1.0, Firebase Authentication y Firestore Emulator. Proyecto de pruebas demo-wallet-unsaac. Las pruebas de permisos utilizan tokens de usuarios del emulador.
+\subsection{Comandos ejecutados}
+\tabla{Campo & Evidencia}{flutter test & 84 pruebas aprobadas durante el desarrollo.\\flutter analyze & Análisis sin observaciones en la revisión probada.\\flutter build apk --debug & APK generado. El primer arranque emulado reveló un error de instancia predeterminada. Se corrigió en main.dart; queda por repetir la ejecución.\\python3 tool/test\_firestore\_rules.py & 16 comprobaciones de seguridad con respuestas HTTP contrastadas.\\}
+\subsection{Estructura del proyecto}
+Movimiento y WalletSummary son entidades de dominio. MovementMapper convierte soles a céntimos y Timestamp a DateTime. FirestoreWalletRepository limita su ruta a users/{uid}/movements. LedgerPage consume el flujo mediante StreamBuilder.
+\newpage
+\section{Reto 1 — Consulta mensual}
+\subsection{Objetivo y alcance}
+Mostrar los activos de un mes sin incluir el mes siguiente.
+\subsection{Diseño de la solución}
+Se utilizan límites de calendario inclusivo al inicio y exclusivo al final. La consulta devuelve primero la fecha más reciente.
+\subsection{Implementación}
+watchMonth filtra deletedAt nulo y aplica dos condiciones sobre date. firestore.indexes.json declara deletedAt ascendente y date descendente.
+\subsection{Pruebas ejecutadas}
+Una prueba usa diciembre y el primero de enero para comprobar tanto el cambio de año como el orden.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/libro.png}\captionof{figure}{El libro reactivo presenta los movimientos y el selector de mes. Captura de widgets con datos locales.}\end{center}
+\subsection{Dificultades y decisiones}
+DateTime(año, mes + 1) evita asumir una cantidad fija de días.
+\subsection{Autoevaluación}
+El libro reactivo presenta los movimientos y el selector de mes. Captura de widgets con datos locales.
+\newpage
+\section{Reto 2 — Borrado lógico}
+\subsection{Objetivo y alcance}
+Retirar un movimiento del saldo conservando su identidad.
+\subsection{Diseño de la solución}
+La escritura cambia deletedAt; el documento sigue en la colección del usuario.
+\subsection{Implementación}
+watchSummary consulta activos y watchTrash devuelve los retirados. La ruta de papelera muestra su identificador.
+\subsection{Pruebas ejecutadas}
+La prueba comprueba la transición de un elemento a cero y encuentra después el mismo ID en la papelera.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/papelera.png}\captionof{figure}{La papelera conserva el movimiento tx-001. Captura con el repositorio de memoria.}\end{center}
+\subsection{Dificultades y decisiones}
+Borrar físicamente impediría reconstruir la papelera. La aplicación aplica una marca de tiempo.
+\subsection{Autoevaluación}
+La papelera conserva el movimiento tx-001. Captura con el repositorio de memoria.
+\newpage
+\section{Reto 3 — Auditoría de escrituras}
+\subsection{Objetivo y alcance}
+Impedir que un cliente modifique el autor o la fecha de creación.
+\subsection{Diseño de la solución}
+createdBy debe coincidir con el UID de la ruta. createdAt es inmutable y updatedAt debe coincidir con request.time.
+\subsection{Implementación}
+El repositorio usa marcas del servidor y las reglas comprueban campos permitidos, tipos y propietario.
+\subsection{Pruebas ejecutadas}
+El emulador denegó modificar createdBy y createdAt, y aceptó la baja lógica y la restauración por el titular.
+\subsection{Evidencias}
+\begin{center}\includegraphics[height=6.4cm,width=.9\linewidth,keepaspectratio]{evidencias/reglas.png}\captionof{figure}{Salida reproducible del verificador contra los dos emuladores; las operaciones ajenas devuelven HTTP 403.}\end{center}
+\subsection{Dificultades y decisiones}
+Una validación de formulario no protege el backend. Se probaron solicitudes directas con identidad de usuario.
+\subsection{Autoevaluación}
+Salida reproducible del verificador contra los dos emuladores; las operaciones ajenas devuelven HTTP 403.
+\newpage
+\section{Verificación de la entrega}
+\tabla{Campo & Evidencia}{Modelo & title, category y type son cadenas; amount es numérico positivo y date es Timestamp. El ID pertenece al documento.\\Caché & El SDK Android conserva lecturas en caché. Una escritura local pendiente puede revertirse si el servidor la rechaza.\\Aislamiento & A y B leen sus propios documentos; se deniega el acceso cruzado y anónimo.\\Publicación & Reglas e índices incluidos. Pruebas de reglas ejecutadas en el emulador. El despliegue en un proyecto personal sigue pendiente.\\}
+\section{Conclusiones y aprendizajes}
+El rango mensual conserva el orden y excluye el límite superior. El borrado lógico separa los datos activos de los recuperables. Las respuestas del servidor acreditan el aislamiento aun cuando el cliente envía directamente una operación prohibida.
+\section{Declaración de originalidad y uso de herramientas de IA}
+OpenAI Codex participó en la implementación, ejecución de pruebas, captura de la interfaz y redacción en LaTeX. La revisión personal y la defensa corresponden al estudiante.
+
+Firma: \rule{5cm}{.4pt}\hfill Fecha: \rule{3cm}{.4pt}
+\section{Referencias}
+Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{Datos por usuario con Cloud Firestore}. Guía de aplicación y material de la sesión 5. Desarrollo de Software II.
+\section*{Anexo A. Lista de verificación}
+Proyecto, registros de prueba, fuente LaTeX y PDF incluidos. Firma y presentación en aula virtual pendientes.
+\end{document}
