@@ -1,30 +1,30 @@
 00:00 +0: loading test/balance_cubit_test.dart
-00:00 +0: test/theme_test.dart: Un valor ausente o corrupto inicia en sistema
-00:00 +1: test/theme_test.dart: La preferencia guarda y recupera el modo
-00:00 +2: test/theme_test.dart: El Cubit recorre el ciclo y persiste cada cambio
-00:00 +3: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
-00:00 +4: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +0: test/balance_cubit_test.dart: Éxito emite carga y resultado
+00:00 +1: test/balance_cubit_test.dart: Una excepción emite carga y fallo
+00:00 +2: test/balance_cubit_test.dart: Reintentar vuelve al repositorio y recupera el saldo
+00:00 +3: test/balance_cubit_test.dart: Se ignora una segunda carga y un resultado posterior al cierre
+00:00 +4: test/theme_test.dart: Un valor ausente o corrupto inicia en sistema
 00:00 +5: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
 00:00 +6: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
-00:00 +7: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
-00:00 +8: test/movements_bloc_test.dart: Estado inicial antes de solicitar la carga
-00:00 +9: test/movements_bloc_test.dart: Carga el resumen de dos movimientos
-00:00 +10: test/movements_bloc_test.dart: Alta conserva lista durante el guardado y actualiza el saldo
-00:00 +11: test/movements_bloc_test.dart: Baja por identificador
-00:00 +12: test/movements_bloc_test.dart: Vaciar historial
-00:00 +13: test/movements_bloc_test.dart: Fallo inicial y recuperación
-00:00 +14: test/movements_bloc_test.dart: Baja inexistente suprime estado equivalente después de la carga
-00:00 +15: test/movements_bloc_test.dart: Editar conserva posición, id, cantidad y recalcula saldo
-00:00 +16: test/movements_bloc_test.dart: Alta duplicada mantiene los datos anteriores
-00:00 +17: test/movements_bloc_test.dart: Filtro all mantiene resumen y saldo
-00:00 +18: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
-00:00 +19: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
-00:00 +20: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
-00:00 +21: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
+00:00 +7: test/theme_test.dart: El Cubit recorre el ciclo y persiste cada cambio
+00:00 +8: test/movements_bloc_test.dart: Carga el resumen de dos movimientos
+00:00 +9: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +10: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +11: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +12: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +13: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +14: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +15: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +16: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +17: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +18: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +19: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +20: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +21: test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
 00:00 +22: test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
-00:00 +23: test/auth/auth_bloc_test.dart: El estado inicial espera al observador
-00:00 +24: test/auth/auth_bloc_test.dart: El estado inicial espera al observador
-00:00 +25: test/auth/auth_bloc_test.dart: El estado inicial espera al observador
+00:00 +23: test/firestore/model_test.dart: Valores seguros en lectura incompleta
+00:00 +24: test/firestore/model_test.dart: Mes incluye inicio, excluye siguiente y ordena
+00:00 +25: test/firestore/model_test.dart: El stream emite estado inicial y cambio; papelera conserva ID
 00:00 +26: test/auth/auth_bloc_test.dart: El estado inicial espera al observador
 00:00 +27: test/auth/auth_bloc_test.dart: Un stream sin usuario conduce al acceso
 00:00 +28: test/auth/auth_bloc_test.dart: Restaura la identidad inicial del stream
@@ -55,32 +55,32 @@
 00:00 +53: test/auth/auth_validation_test.dart: Traduce network-request-failed
 00:00 +54: test/auth/auth_validation_test.dart: Traduce operation-not-allowed
 00:00 +55: test/auth/auth_validation_test.dart: Traduce unexpected-code
-00:00 +56: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +57: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +58: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +59: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +60: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +61: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +62: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +63: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
-00:01 +64: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +56: test/movements_state_test.dart: El movimiento compara todos sus campos
+00:00 +57: test/movements_state_test.dart: El resumen copia la lista y protege su contenido
+00:00 +58: test/movements_state_test.dart: Ready distingue guardado y filtro
+00:00 +59: test/movements_state_test.dart: El fallo compara su mensaje y su contexto
+00:00 +60: test/movements_state_test.dart: Los eventos distinguen intención y carga útil
+00:00 +61: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +62: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +63: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:00 +64: test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
 00:01 +65: test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
 00:01 +66: test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
-00:01 +67: test/auth/auth_widget_test.dart: Acceso inválido conserva los campos y muestra mensaje
-00:01 +68: test/navigation_test.dart: Ruta /login, sesión true
-00:02 +69: test/navigation_test.dart: Ruta /login, sesión true
-00:02 +70: test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
-00:02 +71: test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
-00:02 +72: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
+00:01 +67: test/navigation_test.dart: Ruta /home, sesión false
+00:01 +68: test/navigation_test.dart: Ruta /home, sesión false
+00:01 +69: test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:01 +70: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
+00:01 +71: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
+00:01 +72: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
 00:02 +73: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
-00:02 +74: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
-00:02 +75: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
-00:02 +76: test/wallet_widget_test.dart: El selector aplica el color y marca la opción en ambos modos
-00:02 +77: test/auth/auth_widget_test.dart: Recuperar desde el enlace muestra confirmación genérica
-00:02 +78: test/navigation_test.dart: Cierre desde el perfil
-00:02 +79: test/navigation_test.dart: Cierre desde el perfil
-00:03 +80: test/wallet_widget_test.dart: Un fallo de alta conserva lista y saldo hasta reintentar
-00:03 +81: test/navigation_test.dart: Expiración en perfil
-00:03 +82: test/wallet_widget_test.dart: Editar desde el menú actualiza el título y el saldo
-00:03 +83: test/navigation_test.dart: Las ramas conservan la sección elegida
-00:03 +84: All tests passed!
+00:02 +74: test/navigation_test.dart: Ruta /movement/tx-001, sesión true
+00:02 +75: test/auth/auth_widget_test.dart: Recuperar desde el enlace muestra confirmación genérica
+00:02 +76: test/wallet_widget_test.dart: Reintentar desde el error recupera los movimientos
+00:02 +77: test/wallet_widget_test.dart: Reintentar desde el error recupera los movimientos
+00:02 +78: test/navigation_test.dart: Ruta /settings/invalid, sesión true
+00:02 +79: test/wallet_widget_test.dart: Un fallo de alta conserva lista y saldo hasta reintentar
+00:02 +80: test/navigation_test.dart: Cierre desde el perfil
+00:02 +81: test/wallet_widget_test.dart: Editar desde el menú actualiza el título y el saldo
+00:02 +82: test/navigation_test.dart: Expiración en perfil
+00:02 +83: test/navigation_test.dart: Las ramas conservan la sección elegida
+00:02 +84: All tests passed!

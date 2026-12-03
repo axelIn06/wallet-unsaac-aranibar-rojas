@@ -40,7 +40,7 @@ def run():
     date = {"timestampValue": "2026-11-23T12:00:00Z"}
 
     def path(uid, key="prueba"):
-        return f"{ROOT}/users/{uid}/movements/{key}"
+        return f"{ROOT}/users/{uid}/transactions/{key}"
 
     def commit(token, write):
         return call(API + ROOT + ":commit", {"writes": [write]}, token)[0]
