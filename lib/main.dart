@@ -15,10 +15,12 @@ import 'features/wallet/data/repositories/in_memory_wallet_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final firebaseStatus = await FirebaseBootstrap.initialize();
+  const emulator = bool.fromEnvironment('AUTH_EMULATOR');
+  final firebaseStatus = emulator
+      ? FirebaseStatus.connected
+      : await FirebaseBootstrap.initialize();
   final preferences = ThemePreferences(await SharedPreferences.getInstance());
   const evidenceMode = bool.fromEnvironment('DEMO_ERROR');
-  const emulator = bool.fromEnvironment('AUTH_EMULATOR');
   final isFirebase = emulator || firebaseStatus == FirebaseStatus.connected;
   if (firebaseStatus == FirebaseStatus.error && !emulator) {
     runApp(
@@ -38,7 +40,12 @@ Future<void> main() async {
       ? FirebaseAuth.instanceFor(
           app: emulator
               ? await Firebase.initializeApp(
-                  demoProjectId: 'demo-wallet-unsaac',
+                  options: const FirebaseOptions(
+                    apiKey: 'ADemoProjectApiKey000000000000000000000',
+                    appId: '1:1:android:1',
+                    messagingSenderId: '1',
+                    projectId: 'demo-wallet-unsaac',
+                  ),
                 )
               : Firebase.app(),
         )

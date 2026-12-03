@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import '../../../auth/domain/auth_user.dart';
 import '../../../auth/presentation/account_menu.dart';
 import '../../domain/entities/wallet_summary.dart';
@@ -61,6 +62,31 @@ class WalletHomePage extends StatelessWidget {
         ),
       ],
     ),
+    floatingActionButton: FloatingActionButton(
+      tooltip: "Nuevo movimiento",
+      onPressed: () async {
+        final bloc = context.read<MovementsBloc>();
+        final now = DateTime.now();
+        final movement = await showDialog<Movement>(
+          context: context,
+          builder: (_) => MovementEditor(
+            Movement(
+              now.microsecondsSinceEpoch.toString(),
+              "",
+              "",
+              now,
+              0,
+              MovementType.expense,
+            ),
+            isNew: true,
+          ),
+        );
+        if (movement != null && !bloc.isClosed) {
+          bloc.add(MovementAdded(movement));
+        }
+      },
+      child: const Icon(Icons.add),
+    ),
     body: SafeArea(
       child: BlocConsumer<MovementsBloc, MovementsState>(
         buildWhen: (before, after) =>
@@ -110,10 +136,16 @@ class WalletHomePage extends StatelessWidget {
   );
 }
 
-class _WalletContent extends StatelessWidget {
+class _WalletContent extends StatefulWidget {
   const _WalletContent({required this.firebaseStatus});
 
   final FirebaseStatus firebaseStatus;
+  @override
+  State<_WalletContent> createState() => _WalletContentState();
+}
+
+class _WalletContentState extends State<_WalletContent> {
+  String query = '';
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<MovementsBloc>();
@@ -129,140 +161,189 @@ class _WalletContent extends StatelessWidget {
         bloc.add(const MovementsStarted());
         await refreshed;
       },
-      child: ListView(
+      child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
-        children: [
-          BlocSelector<MovementsBloc, MovementsState, WalletSummary?>(
-            selector: (s) => s.content?.summary,
-            builder: (context, summary) => summary == null
-                ? const SizedBox.shrink()
-                : BalanceCard(
-                    summary: summary,
-                    hideBalance: hide,
-                    onToggle: context.read<PrivacyCubit>().toggle,
-                  ),
-          ),
-          BlocSelector<MovementsBloc, MovementsState, bool>(
-            selector: (s) => s.content?.isSaving ?? false,
-            builder: (_, saving) => saving
-                ? const LinearProgressIndicator(semanticsLabel: 'Guardando')
-                : const SizedBox.shrink(),
-          ),
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            children: [
-              for (final type in MovementType.values)
-                TextButton.icon(
-                  icon: Icon(
-                    type == MovementType.income ? Icons.add : Icons.remove,
-                  ),
-                  label: Text(
-                    type == MovementType.income ? 'Ingreso' : 'Egreso',
-                  ),
-                  onPressed: () {
-                    final now = DateTime.now();
-                    bloc.add(
-                      MovementAdded(
-                        Movement(
-                          'local-${now.microsecondsSinceEpoch}',
-                          type == MovementType.income
-                              ? 'Ingreso de práctica'
-                              : 'Egreso de práctica',
-                          'Práctica',
-                          now,
-                          1000,
-                          type,
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            sliver: SliverList.list(
+              children: [
+                BlocSelector<MovementsBloc, MovementsState, WalletSummary?>(
+                  selector: (s) => s.content?.summary,
+                  builder: (context, summary) => summary == null
+                      ? const SizedBox.shrink()
+                      : BalanceCard(
+                          summary: summary,
+                          hideBalance: hide,
+                          onToggle: context.read<PrivacyCubit>().toggle,
                         ),
-                      ),
-                    );
-                  },
                 ),
-              IconButton(
-                tooltip: 'Vaciar historial',
-                icon: const Icon(Icons.delete_sweep_outlined),
-                onPressed: () async {
-                  final confirmed = await showDialog<bool>(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      title: const Text('¿Vaciar historial?'),
-                      content: const Text(
-                        'Se eliminarán todos los movimientos de esta sesión.',
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('Cancelar'),
+                BlocSelector<MovementsBloc, MovementsState, bool>(
+                  selector: (s) => s.content?.isSaving ?? false,
+                  builder: (_, saving) => saving
+                      ? const LinearProgressIndicator(
+                          semanticsLabel: 'Guardando',
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  children: [
+                    for (final type in MovementType.values)
+                      TextButton.icon(
+                        icon: Icon(
+                          type == MovementType.income
+                              ? Icons.add
+                              : Icons.remove,
                         ),
-                        FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('Vaciar'),
+                        label: Text(
+                          type == MovementType.income ? 'Ingreso' : 'Egreso',
                         ),
-                      ],
-                    ),
-                  );
-                  if (confirmed == true && !bloc.isClosed) {
-                    bloc.add(const MovementsCleared());
-                  }
-                },
-              ),
-            ],
-          ),
-          BlocSelector<MovementsBloc, MovementsState, MovementsReady?>(
-            selector: (s) => s.content?.copyWith(isSaving: false),
-            builder: (context, ready) {
-              if (ready == null) return const SizedBox.shrink();
-              final items = ready.visibleMovements;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SegmentedButton<MovementFilter>(
-                    showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(
-                        value: MovementFilter.all,
-                        label: Text('Todos'),
+                        onPressed: () {
+                          final now = DateTime.now();
+                          bloc.add(
+                            MovementAdded(
+                              Movement(
+                                'local-${now.microsecondsSinceEpoch}',
+                                type == MovementType.income
+                                    ? 'Ingreso de práctica'
+                                    : 'Egreso de práctica',
+                                'Práctica',
+                                now,
+                                1000,
+                                type,
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      ButtonSegment(
-                        value: MovementFilter.income,
-                        label: Text('Ingresos'),
-                      ),
-                      ButtonSegment(
-                        value: MovementFilter.expense,
-                        label: Text('Egresos'),
-                      ),
-                    ],
-                    selected: {ready.filter},
-                    onSelectionChanged: (selected) =>
-                        bloc.add(MovementsFilterChanged(selected.single)),
-                  ),
-                  const SizedBox(height: 8),
-                  Text('Movimientos · ${items.length}'),
-                  if (items.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Sin movimientos para mostrar.'),
-                    ),
-                  for (final movement in items)
-                    MovementTile(
-                      movement: movement,
-                      hideAmount: hide,
-                      onDelete: () => bloc.add(MovementRemoved(movement.id)),
-                      onEdit: () async {
-                        final edited = await showDialog<Movement>(
+                    IconButton(
+                      tooltip: 'Vaciar historial',
+                      icon: const Icon(Icons.delete_sweep_outlined),
+                      onPressed: () async {
+                        final confirmed = await showDialog<bool>(
                           context: context,
-                          builder: (_) => MovementEditor(movement),
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('¿Vaciar historial?'),
+                            content: const Text(
+                              'Se eliminarán todos los movimientos de esta sesión.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(ctx, false),
+                                child: const Text('Cancelar'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(ctx, true),
+                                child: const Text('Vaciar'),
+                              ),
+                            ],
+                          ),
                         );
-                        if (edited != null && !bloc.isClosed) {
-                          bloc.add(MovementUpdated(edited));
+                        if (confirmed == true && !bloc.isClosed) {
+                          bloc.add(const MovementsCleared());
                         }
                       },
                     ),
-                ],
+                  ],
+                ),
+                TextField(
+                  decoration: InputDecoration(
+                    labelText: 'Buscar por título o categoría',
+                    suffixIcon: IconButton(
+                      tooltip: 'Papelera',
+                      onPressed: () => context.push('/trash'),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  ),
+                  onChanged: (v) =>
+                      setState(() => query = v.trim().toLowerCase()),
+                ),
+                BlocBuilder<MovementsBloc, MovementsState>(
+                  builder: (_, s) => Wrap(
+                    children: [
+                      for (final f in MovementFilter.values)
+                        ChoiceChip(
+                          label: Text(switch (f) {
+                            MovementFilter.all => 'Todos',
+                            MovementFilter.income => 'Ingresos',
+                            MovementFilter.expense => 'Egresos',
+                          }),
+                          selected: s.content?.filter == f,
+                          onSelected: (_) =>
+                              bloc.add(MovementsFilterChanged(f)),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          BlocBuilder<MovementsBloc, MovementsState>(
+            builder: (context, state) {
+              final items = (state.content?.visibleMovements ?? [])
+                  .where(
+                    (m) =>
+                        m.description.toLowerCase().contains(query) ||
+                        m.category.toLowerCase().contains(query),
+                  )
+                  .toList();
+              return SliverList.builder(
+                itemCount: items.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return ListTile(
+                      title: Text('Movimientos · ${items.length}'),
+                      subtitle: items.isEmpty
+                          ? const Text('Sin movimientos para mostrar.')
+                          : null,
+                    );
+                  }
+                  final movement = items[index - 1];
+                  return MovementTile(
+                    key: ValueKey(movement.id),
+                    movement: movement,
+                    hideAmount: hide,
+                    onDelete: () async {
+                      final confirmed = await showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: const Text('¿Mover a la papelera?'),
+                          content: Text(movement.description),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('Cancelar'),
+                            ),
+                            FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('Eliminar'),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (confirmed == true && !bloc.isClosed) {
+                        bloc.add(MovementRemoved(movement.id));
+                      }
+                    },
+                    onEdit: () async {
+                      final edited = await showDialog<Movement>(
+                        context: context,
+                        builder: (_) => MovementEditor(movement),
+                      );
+                      if (edited != null && !bloc.isClosed) {
+                        bloc.add(MovementUpdated(edited));
+                      }
+                    },
+                  );
+                },
               );
             },
           ),
-          FirebaseStatusCard(status: firebaseStatus),
+          SliverToBoxAdapter(
+            child: FirebaseStatusCard(status: widget.firebaseStatus),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 78)),
         ],
       ),
     );

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../../domain/entities/movement.dart';
 
 class MovementEditor extends StatefulWidget {
-  const MovementEditor(this.movement, {super.key});
+  const MovementEditor(this.movement, {super.key, this.isNew = false});
+  final bool isNew;
   final Movement movement;
   @override
   State<MovementEditor> createState() => _MovementEditorState();
@@ -10,6 +11,9 @@ class MovementEditor extends StatefulWidget {
 
 class _MovementEditorState extends State<MovementEditor> {
   final _form = GlobalKey<FormState>();
+  late String category = widget.movement.category;
+  late MovementType type = widget.movement.type;
+  late DateTime date = widget.movement.date;
   late String title = widget.movement.description;
   late String amount = (widget.movement.cents / 100).toStringAsFixed(2);
 
@@ -23,7 +27,7 @@ class _MovementEditorState extends State<MovementEditor> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Editar movimiento'),
+    title: Text(widget.isNew ? 'Nuevo movimiento' : 'Editar movimiento'),
     content: SingleChildScrollView(
       child: Form(
         key: _form,
@@ -32,6 +36,7 @@ class _MovementEditorState extends State<MovementEditor> {
           children: [
             TextFormField(
               initialValue: title,
+              maxLength: 120,
               decoration: const InputDecoration(labelText: 'Título'),
               onChanged: (value) => title = value.trim(),
               validator: (value) =>
@@ -47,6 +52,44 @@ class _MovementEditorState extends State<MovementEditor> {
               validator: (value) => (cents(value ?? '') ?? 0) > 0
                   ? null
                   : 'Usa un monto positivo con hasta dos decimales',
+            ),
+            TextFormField(
+              initialValue: category,
+              maxLength: 60,
+              decoration: const InputDecoration(labelText: 'Categoría'),
+              onChanged: (v) => category = v.trim(),
+              validator: (v) =>
+                  (v ?? '').trim().isEmpty ? 'Escribe una categoría' : null,
+            ),
+            DropdownButtonFormField<MovementType>(
+              initialValue: type,
+              decoration: const InputDecoration(labelText: 'Tipo'),
+              items: const [
+                DropdownMenuItem(
+                  value: MovementType.income,
+                  child: Text('Ingreso'),
+                ),
+                DropdownMenuItem(
+                  value: MovementType.expense,
+                  child: Text('Egreso'),
+                ),
+              ],
+              onChanged: (v) => setState(() => type = v!),
+            ),
+            TextButton.icon(
+              icon: const Icon(Icons.calendar_month),
+              label: Text(
+                MaterialLocalizations.of(context).formatShortDate(date),
+              ),
+              onPressed: () async {
+                final result = await showDatePicker(
+                  context: context,
+                  initialDate: date,
+                  firstDate: DateTime(1900),
+                  lastDate: DateTime(2200),
+                );
+                if (result != null && mounted) setState(() => date = result);
+              },
             ),
           ],
         ),
@@ -64,6 +107,9 @@ class _MovementEditorState extends State<MovementEditor> {
               context,
               widget.movement.copyWith(
                 description: title,
+                category: category,
+                date: date,
+                type: type,
                 cents: cents(amount)!,
               ),
             );

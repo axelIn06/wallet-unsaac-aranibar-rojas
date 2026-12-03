@@ -74,7 +74,7 @@ void main() {
       (s) => s is MovementsReady && !s.isSaving,
     ),
     expect: () => [
-      ready.copyWith(isSaving: true),
+      ready.copyWith(summary: WalletSummary([extra, ...seed]), isSaving: true),
       MovementsReady(WalletSummary([extra, ...seed])),
     ],
   );
@@ -153,6 +153,22 @@ void main() {
         dispatch(b, MovementAdded(credit), (s) => s is MovementsFailure),
     expect: () => [
       ready.copyWith(isSaving: true),
+      MovementsFailure('No se pudo registrar el movimiento.', ready),
+    ],
+  );
+  blocTest<MovementsBloc, MovementsState>(
+    'Un fallo del repositorio revierte el alta optimista y recupera el saldo',
+    build: () => MovementsBloc(
+      InMemoryWalletRepository(
+        seed: seed,
+        latency: Duration.zero,
+        failFirstAdd: true,
+      ),
+    ),
+    seed: () => ready,
+    act: (b) => dispatch(b, MovementAdded(extra), (s) => s is MovementsFailure),
+    expect: () => [
+      ready.copyWith(summary: WalletSummary([extra, ...seed]), isSaving: true),
       MovementsFailure('No se pudo registrar el movimiento.', ready),
     ],
   );

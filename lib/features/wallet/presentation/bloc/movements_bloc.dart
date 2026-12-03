@@ -1,3 +1,5 @@
+import 'dart:async';
+import '../../domain/entities/movement.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/wallet_summary.dart';
 import '../../domain/repositories/wallet_repository.dart';
@@ -6,10 +8,45 @@ import 'movements_state.dart';
 
 class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
   MovementsBloc(this.repository) : super(const MovementsInitial()) {
+    on<SummaryReceived>((event, emit) {
+      if (!_writing) {
+        emit(
+          (state.content ?? MovementsReady(event.summary)).copyWith(
+            summary: event.summary,
+            isSaving: false,
+          ),
+        );
+      }
+    });
+    on<WatchFailed>(
+      (_, emit) => emit(
+        MovementsFailure('No se pudo escuchar el historial.', state.content),
+      ),
+    );
+    on<MovementRestored>(
+      (event, emit) => _enqueue(
+        () => _apply(
+          emit,
+          () => repository.restore(event.id),
+          'restaurar el movimiento',
+        ),
+      ),
+    );
     on<MovementsStarted>(
       (event, emit) => _enqueue(() async {
         emit(const MovementsLoading());
         await _apply(emit, repository.fetchSummary, 'cargar los movimientos');
+        if (_watch == null && state is MovementsReady && !isClosed) {
+          _watch = repository.watchSummary().listen(
+            (summary) {
+              if (!isClosed && !_writing) add(SummaryReceived(summary));
+            },
+            onDone: () => _watch = null,
+            onError: (Object error) {
+              if (!isClosed) add(const WatchFailed());
+            },
+          );
+        }
       }),
     );
     on<MovementAdded>(
@@ -18,7 +55,7 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
           emit,
           () => repository.addMovement(event.movement),
           'registrar el movimiento',
-          saving: true,
+          optimistic: event.movement,
         ),
       ),
     );
@@ -64,11 +101,16 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
     Emitter<MovementsState> emit,
     Future<WalletSummary> Function() action,
     String operation, {
-    bool saving = false,
+    Movement? optimistic,
   }) async {
     final previous = state.content;
-    if (saving && previous is MovementsReady) {
-      emit(previous.copyWith(isSaving: true));
+    _writing = true;
+    if (optimistic != null && previous != null) {
+      final rows = previous.summary.movements;
+      final proposed = rows.any((m) => m.id == optimistic.id)
+          ? previous.summary
+          : WalletSummary([optimistic, ...rows]);
+      emit(previous.copyWith(summary: proposed, isSaving: true));
     }
     try {
       final summary = await action();
@@ -91,6 +133,16 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
           ),
         );
       }
+    } finally {
+      _writing = false;
     }
+  }
+
+  bool _writing = false;
+  StreamSubscription<WalletSummary>? _watch;
+  @override
+  Future<void> close() async {
+    await _watch?.cancel();
+    await super.close();
   }
 }

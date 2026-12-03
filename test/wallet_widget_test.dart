@@ -85,7 +85,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Elegir color del tema'));
     await tester.pumpAndSettle();
-    expect(find.byType(ChoiceChip), findsNWidgets(4));
+    expect(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(ChoiceChip),
+      ),
+      findsNWidgets(4),
+    );
     await tester.tap(find.text('Azul'));
     await tester.pumpAndSettle();
     final azul = find.widgetWithText(ChoiceChip, 'Azul');
@@ -138,6 +144,8 @@ void main() {
     expect(find.text('S/ 1,274.60'), findsOneWidget);
     await tester.tap(find.widgetWithText(SnackBarAction, 'Reintentar'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pumpAndSettle();
     expect(repository.calls, 2);
     expect(find.text('Movimientos · 7'), findsOneWidget);
   });
@@ -145,6 +153,11 @@ void main() {
     tester,
   ) async {
     await _open(tester, _CountingRepository());
+    await tester.pumpAndSettle();
+    await tester.drag(
+      find.byType(CustomScrollView).first,
+      const Offset(0, -180),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Acciones de Plan de internet'));
     await tester.pumpAndSettle();

@@ -1,3 +1,4 @@
+import '../../domain/entities/wallet_summary.dart';
 import 'movements_state.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/movement.dart';
@@ -42,4 +43,18 @@ final class MovementsFilterChanged extends MovementsEvent {
   final MovementFilter filter;
   @override
   List<Object> get props => [filter];
+}
+
+final class SummaryReceived extends MovementsEvent {
+  const SummaryReceived(this.summary);
+  final WalletSummary summary;
+}
+
+final class WatchFailed extends MovementsEvent {
+  const WatchFailed();
+}
+
+final class MovementRestored extends MovementsEvent {
+  const MovementRestored(this.id);
+  final String id;
 }
