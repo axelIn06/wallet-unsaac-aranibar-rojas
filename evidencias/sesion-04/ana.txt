@@ -1,7 +1,2 @@
 Analyzing wallet_unsaac...
-
-   info • Statements in an if should be enclosed in a block • test/navigation_test.dart:15:7 • curly_braces_in_flow_control_structures
-   info • Statements in an if should be enclosed in a block • test/navigation_test.dart:37:9 • curly_braces_in_flow_control_structures
-   info • Statements in an if should be enclosed in a block • test/navigation_test.dart:39:9 • curly_braces_in_flow_control_structures
-   info • Statements in an if should be enclosed in a block • test/navigation_test.dart:41:9 • curly_braces_in_flow_control_structures
-
+No issues found! (ran in 1.3s)

@@ -11,11 +11,12 @@ void main() {
     bool signed = true,
   }) async {
     final repo = FakeAuthRepository();
-    if (signed)
+    if (signed) {
       await repo.signIn(
         InMemoryAuthRepository.demoEmail,
         InMemoryAuthRepository.demoPassword,
       );
+    }
     await openWallet(t, repo);
     return (GoRouter.of(t.element(find.byType(Scaffold).last)), repo);
   }
@@ -33,12 +34,15 @@ void main() {
       r.go(entry.$2);
       await t.pumpAndSettle();
       expect(r.routerDelegate.currentConfiguration.uri.path, entry.$3);
-      if (entry.$2 == '/missing')
+      if (entry.$2 == '/missing') {
         expect(find.text('Ruta no encontrada'), findsOneWidget);
-      if (entry.$2.endsWith('invalid'))
+      }
+      if (entry.$2.endsWith('invalid')) {
         expect(find.text('Sección desconocida'), findsOneWidget);
-      if (entry.$3.startsWith('/movement'))
+      }
+      if (entry.$3.startsWith('/movement')) {
         expect(find.text('Plan de internet'), findsOneWidget);
+      }
     });
   }
   testWidgets('Cierre desde el perfil', (t) async {

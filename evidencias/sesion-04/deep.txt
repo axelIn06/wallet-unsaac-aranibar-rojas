@@ -1,0 +1,8 @@
+Starting: Intent { act=android.intent.action.VIEW dat=wallet://app/... pkg=pe.edu.unsaac.wallet_unsaac }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: pe.edu.unsaac.wallet_unsaac/.MainActivity
+TotalTime: 0
+WaitTime: 60
+Complete
