@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}\definecolor{titulo}{HTML}{551620}\definecolor{rosa}{HTML}{F5EDEE}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}\fancyfoot[R]{\small Sesión 8 · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2cm]{evidencias/insignia.png}\hspace{1cm}\includegraphics[height=2cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 8\par}
+{\Large\bfseries\color{titulo} Panel, gráficas y avance del proyecto\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs\\
+Sesión 8 · miércoles 2 de diciembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 8\\Producto & Panel con indicadores, filtros, gráficas \texttt{fl\_chart} y avance E3\\Evaluación & D4 completo y sustentación E3 (50\,\% del proyecto integrador)\\Modalidad & Individual / avance de proyecto\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 8\\Fecha del informe & 21 de diciembre de 2026\\Entrega & D4 / E3\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-08}
+
+\section{Resumen del trabajo}
+Sobre la base de la Sesión 7 (CRUD reactivo en Firestore e integración de APIs REST de Open-Meteo y ExchangeRate-API), se construyó la pestaña \textbf{Panel} (\ruta{/dashboard}) integrada en el \ruta{StatefulShellRoute} de \textbf{Wallet UNSAAC}. El cálculo financiero se aisló completamente en la capa de dominio (\ruta{DashboardCalculator}), aplicando primero los filtros de tipo y rango de fechas antes de sumar ingresos, egresos y saldo, y generando series agregadas para las gráficas de \ruta{fl\_chart 1.3.2}.
+
+Además del taller guiado (indicadores, filtros, gráfico circular por categoría y gráfico de barras por mes), se implementaron los tres retos de ampliación: gráfica de líneas del saldo acumulado diario, tarjeta de comparación porcentual de egresos frente al mes anterior con protección ante división por cero, y exportación segura del resumen por categoría a formato CSV mediante el portapapeles.
+
+\newpage
+\section{Entorno y verificaciones}
+\subsection{Versiones y dependencias}
+Flutter 3.41.6, Dart 3.11.4, \ruta{fl\_chart 1.3.2}, \ruta{flutter\_bloc 9.1.1}, \ruta{go\_router 17.5.0}, \ruta{http 1.6.0} y \ruta{cloud\_firestore 7.1.0}. Todas las capturas provienen de la ejecución real del APK de depuración en el emulador Android \textbf{Medium Phone API 36.1} (\ruta{emulator-5554}).
+
+\subsection{Comandos ejecutados}
+\tabla{Comando & Resultado verificado}{flutter analyze --no-pub & Análisis estático limpio: \texttt{No issues found!}.\\flutter test --no-pub & 118 pruebas aprobadas (104 heredadas de S7 + 14 nuevas de cálculo, retos y panel).\\flutter build apk --debug & Compilación limpia de \ruta{app-debug.apk} con \texttt{fl\_chart 1.3.2}.\\adb install y ejecución en AVD & Verificación en vivo de pestaña Panel, filtros, 3 gráficas, comparación mensual y exportación CSV.\\}
+
+\subsection{Separación de capas y rendimiento}
+\ruta{DashboardCalculator} no importa \ruta{flutter/material.dart}, \ruta{fl\_chart} ni Firestore; se prueba en milisegundos con datos deterministas. En la interfaz, \ruta{DashboardPage} reutiliza el mismo \ruta{MovementsBloc} de la billetera sin duplicar suscripciones ni repositorios. Las tres gráficas reciben únicamente \ruta{DashboardData} ya agregado y se envuelven en \ruta{RepaintBoundary} para aislar su repintado. Siguiendo el criterio de medir antes de optimizar, cualquier optimización adicional (memoización o \ruta{Isolate}) se condicionará a evidencias de perfilado con \ruta{flutter run --profile}.
+
+\begin{center}
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/panel_indicadores_y_pie.png}\hfill
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/panel_barras_y_linea.png}
+\captionof{figure}{Izquierda: pestaña Panel con filtros, indicadores (Ingresos, Egresos, Saldo) y gráfico circular por categoría. Derecha: gráfico de barras por mes y gráfica de líneas del saldo acumulado diario (Reto 1).}
+\end{center}
+
+\newpage
+\section{Reto 1 — Gráfica de líneas del saldo acumulado (intermedio)}
+\subsection{Objetivo y alcance}
+Visualizar la evolución diaria del saldo acumulado en el período filtrado mediante \ruta{LineChart}, manteniendo el cálculo en el dominio y respetando el estado vacío.
+
+\subsection{Implementación y pruebas}
+Se añadió la entidad \ruta{DailyBalancePoint} en \ruta{lib/features/dashboard/domain/entities/dashboard\_data.dart}. \ruta{DashboardCalculator.build} agrupa los movimientos filtrados por fecha calendario, ordena los días cronológicamente y acumula ingresos ($+$) y egresos ($-$) en \ruta{dailyBalances}. En \ruta{DashboardPage}, \ruta{\_BalanceLineChart} traza la curva con área sombreada, puntos diarios y estado vacío explícito (\textit{«No hay datos para estos filtros.»}). La prueba unitaria en \ruta{test/dashboard\_calculator\_test.dart} valida la secuencia exacta de cinco puntos acumulados ($1200 \to 1650 \to 1450 \to 1400 \to 1100$) y \ruta{test/dashboard\_page\_test.dart} verifica su renderizado en pantalla.
+
+\section{Reto 2 — Comparación con el mes anterior (intermedio)}
+\subsection{Objetivo y alcance}
+Calcular la variación porcentual de egresos entre el mes más reciente y el mes inmediatamente anterior, presentándola con una flecha direccional y manejando de forma segura el caso de división por cero.
+
+\subsection{Implementación y pruebas}
+La entidad \ruta{ExpenseComparison} expone \ruta{changePercent} como \ruta{double?} (nulo cuando \ruta{previousExpenses == 0} para evitar \texttt{NaN} o \texttt{Infinity}). \ruta{\_ExpenseComparisonCard} muestra flecha ascendente en color de error si el gasto subió, flecha descendente en color primario si bajó, o aviso explícito cuando no existe base en el mes anterior o hay menos de dos meses. Las pruebas unitarias validan tanto el incremento del +20.0\,\% ($250 \to 300$) como el escenario de base cero (\ruta{hasBaseline == false}).
+
+\section{Reto 3 — Exportar el resumen a CSV (avanzado)}
+\subsection{Objetivo y alcance}
+Generar un archivo/cadena CSV con las categorías y totales agregados y permitir copiarlo al portapapeles sin exponer información sensible del usuario.
+
+\subsection{Implementación, seguridad y evidencias}
+\ruta{DashboardCsvExporter.toCsv} genera una salida CSV estándar con encabezados \ruta{categoria,movimientos,total\_soles} y escapado RFC-4180 para comas o comillas. \textbf{Datos excluidos por seguridad y privacidad:} nunca se exportan correo electrónico, UID de Firebase, tokens de sesión, claves API ni descripciones detalladas de movimientos personales; únicamente se exportan totales agregados por categoría. El botón \ruta{dashboard\_export\_csv} copia el resultado al portapapeles y muestra confirmación en un \ruta{SnackBar}.
+
+\begin{center}
+\includegraphics[height=7.2cm,width=.52\linewidth,keepaspectratio]{evidencias/panel_filtro_egresos_y_csv.png}
+\captionof{figure}{Filtro «Egresos» activo en el emulador Android: indicadores coherentes (\texttt{Ingresos S/ 0.00}), comparación mensual (\texttt{-98.0 \% en egresos}) y confirmación de exportación CSV con vista previa del portapapeles.}
+\end{center}
+
+\newpage
+\section{Sustentación de E3 — Avance del 50\,\% del proyecto}
+\tabla{Bloque (5 min) & Contenido preparado para la demo en vivo}{1. Problema y usuario (30 s) & Control de finanzas personales para estudiantes universitarios (ODS 4 y 8).\\2. Flujo principal (2 min) & Inicio de sesión, alta/edición de movimiento, consulta de clima/tipo de cambio y pestaña Panel con filtros y CSV.\\3. Arquitectura y datos (1 min) & Capas separadas, Firestore por UID, APIs REST desacopladas y \texttt{DashboardCalculator} + \texttt{fl\_chart}.\\4. Pruebas y evidencias (45 s) & \texttt{flutter analyze} limpio, 118 pruebas aprobadas y 18 reglas de Firestore verificadas.\\5. Brechas y plan (45 s) & Despliegue de reglas/índices en Firebase de producción y perfilado \texttt{--profile} en Sesión 9.\\}
+
+\section{Verificación de la entrega (Lista de D4 / E3)}
+\tabla{Criterio & Evidencia verificada}{Paquete y dominio & \ruta{fl\_chart 1.3.2} en \ruta{pubspec.yaml} y \ruta{DashboardCalculator} puro en dominio.\\Gráficas y filtros & \ruta{PieChart} por categoría, \ruta{BarChart} por mes, \ruta{LineChart} acumulada y filtros por tipo y fecha.\\Estados y navegación & Pestaña Panel en \ruta{StatefulShellRoute}; estados de carga, error y vacío cubiertos.\\Pruebas y calidad & \texttt{flutter analyze --no-pub} sin observaciones; 118 pruebas aprobadas.\\Documentación y E3 & README actualizado, guion de 5 minutos, brechas y capturas reales en emulador.\\}
+
+\section{Conclusiones y aprendizajes}
+Separar el cálculo de agregados (\ruta{DashboardCalculator}) de la capa visual (\ruta{fl\_chart}) permite validar filtros, ordenamientos, series acumuladas, variaciones porcentuales y formato CSV con pruebas unitarias rápidas sin depender de widgets ni red. Reutilizar el mismo \ruta{MovementsBloc} desde la pestaña Panel evita duplicar suscripciones y garantiza que cualquier alta o baja en la billetera se refleje instantáneamente en las gráficas.
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Declaro que utilicé herramientas de asistencia de IA como apoyo para la estructuración de pruebas, revisión de errores y maquetación del informe en \LaTeX. Las decisiones de diseño, la implementación del código, las verificaciones en el emulador Android y la explicación son propias. Puedo defender cualquier línea del repositorio.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}XX@{}}\toprule
+\rowcolor{rosa}\textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación realizada}\\\midrule
+Antigravity (IA) & Apoyo en la integración de los retos, casos de prueba y redacción del informe en \LaTeX. & \texttt{flutter analyze} sin observaciones, 118 pruebas aprobadas y capturas reales en \texttt{Medium\_Phone\_API\_36.1}.\\
+Guía S8 y documentación oficial & Referencia de diseño de gráficas (\texttt{fl\_chart}, Tufte, Few) y rúbrica de E3. & Verificación en vivo de filtros, comparación mensual y exportación CSV en emulador.\\\bottomrule
+\end{tabularx}
+
+\begin{center}
+\vspace{4mm}
+\includegraphics[width=3.2cm,height=1.15cm,keepaspectratio]{evidencias/firma-estudiante.png}\\[-1pt]
+\textbf{Axel Barnaby Aranibar Rojas}\\[-1pt]
+{\small Estudiante · Código 220547}
+\end{center}
+
+\section{Referencias}
+\begin{itemize}
+\item Angelov, F. (2025). \textit{flutter\_bloc} (Versión 9.1.1) [Software]. \url{https://pub.dev/packages/flutter_bloc}
+\item Few, S. (2012). \textit{Show me the numbers: Designing tables and graphs to enlighten} (2.\textsuperscript{a} ed.). Analytics Press.
+\item Firebase. (2026). \textit{Cloud Firestore data model}. \url{https://firebase.google.com/docs/firestore/data-model}
+\item Flutter Team. (2026). \textit{Material 3}. \url{https://docs.flutter.dev/ui/design/material}
+\item Khoshabi, I. (2026). \textit{fl\_chart} (Versión 1.3.0) [Software]. \url{https://pub.dev/packages/fl_chart}
+\item Tufte, E. R. (2001). \textit{The visual display of quantitative information} (2.\textsuperscript{a} ed.). Graphics Press.
+\item Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{Panel, gráficas y avance del proyecto}. Guía de aplicación y material de lectura — Sesión 8. Desarrollo de Software II.
+\end{itemize}
+
+\section*{Anexo A. Lista de verificación}
+Código fuente en rama \ruta{sesion-08}, registros de análisis y pruebas en \ruta{evidencias/sesion-08/}, capturas reales del emulador Android, fuente \LaTeX\ y PDF compilado incluidos con firma del estudiante.
+\end{document}

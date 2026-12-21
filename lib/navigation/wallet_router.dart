@@ -1,3 +1,4 @@
+import '../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../features/wallet/presentation/pages/trash_page.dart';
 import '../features/wallet/presentation/pages/ledger_page.dart';
 import 'dart:async';
@@ -112,6 +113,11 @@ class _WalletRouterState extends State<WalletRouter>
                   label: 'Inicio',
                 ),
                 NavigationDestination(
+                  icon: Icon(Icons.insights_outlined),
+                  selectedIcon: Icon(Icons.insights_rounded),
+                  label: 'Panel',
+                ),
+                NavigationDestination(
                   icon: Icon(Icons.person),
                   label: 'Perfil',
                 ),
@@ -136,6 +142,15 @@ class _WalletRouterState extends State<WalletRouter>
                             user: user,
                           );
                   },
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  name: 'dashboard',
+                  path: '/dashboard',
+                  builder: (c, s) => const DashboardPage(),
                 ),
               ],
             ),

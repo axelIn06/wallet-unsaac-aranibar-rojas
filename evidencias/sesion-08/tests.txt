@@ -1,0 +1,120 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart
+00:00 +0: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +1: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +2: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +3: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +4: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +5: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +6: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +7: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +8: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +9: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +10: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +11: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +12: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +13: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +14: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +15: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +16: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +17: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +18: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +19: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +20: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +21: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +22: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +23: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +24: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +25: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +26: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +27: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +28: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +29: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +30: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +31: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra el clima y permite actualizar
+00:00 +32: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra error y reintenta
+00:00 +33: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra último dato en caché marcado como desactualizado si falla la red
+00:00 +34: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra último dato en caché marcado como desactualizado si falla la red
+00:00 +35: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra último dato en caché marcado como desactualizado si falla la red
+00:00 +36: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/weather_card_test.dart: muestra último dato en caché marcado como desactualizado si falla la red
+00:00 +37: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/theme_test.dart: El primary se deriva de la semilla en claro y oscuro
+00:00 +38: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/firestore/model_test.dart: Mapper conserva ID, importe, fechas y autor
+00:00 +39: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/firestore/model_test.dart: Valores seguros en lectura incompleta
+00:00 +40: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: El estado inicial espera al observador
+00:00 +41: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: El estado inicial espera al observador
+00:00 +42: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: El estado inicial espera al observador
+00:00 +43: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Un stream sin usuario conduce al acceso
+00:00 +44: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Restaura la identidad inicial del stream
+00:00 +45: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Acceso correcto emite carga y billetera
+00:00 +46: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Credenciales inválidas producen un mensaje genérico
+00:00 +47: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Registro nuevo autentica y normaliza el correo
+00:00 +48: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Registro duplicado informa el conflicto
+00:00 +49: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Recuperación genérica para estudiante@unsaac.edu.pe
+00:00 +50: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Recuperación genérica para ausente@example.test
+00:00 +51: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Correo vacío o sin dominio válido se rechaza
+00:00 +52: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Correo vacío o sin dominio válido se rechaza
+00:00 +53: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Actualiza nombre por valor y conserva uid
+00:00 +54: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Mínimo de seis caracteres y confirmación exacta
+00:00 +55: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Un nombre vacío mantiene el perfil
+00:00 +56: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Un nombre vacío mantiene el perfil
+00:00 +57: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Un nombre vacío mantiene el perfil
+00:00 +58: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Traduce invalid-credential
+00:00 +59: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre voluntario muestra su propio mensaje
+00:00 +60: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre voluntario muestra su propio mensaje
+00:00 +61: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre voluntario muestra su propio mensaje
+00:00 +62: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre voluntario muestra su propio mensaje
+00:00 +63: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Traduce user-disabled
+00:00 +64: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre fallido conserva usuario y mensaje
+00:00 +65: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre fallido conserva usuario y mensaje
+00:00 +66: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Cierre fallido conserva usuario y mensaje
+00:00 +67: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_validation_test.dart: Traduce operation-not-allowed
+00:00 +68: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Pérdida externa de identidad se distingue del cierre
+00:00 +69: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Pérdida externa de identidad se distingue del cierre
+00:00 +70: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Al reanudar, una sesión inválida vuelve al acceso
+00:00 +71: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_bloc_test.dart: Al reanudar sin conexión se conserva la identidad
+00:01 +72: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +73: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +74: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +75: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +76: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +77: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +78: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +79: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +80: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +81: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +82: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +83: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +84: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +85: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +86: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +87: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +88: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +89: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +90: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +91: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +92: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Formulario vacío conserva acceso y explica ambos campos
+00:01 +93: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
+00:01 +94: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/wallet_widget_test.dart: La carga termina con saldo, totales y movimientos
+00:02 +95: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/dashboard_page_test.dart: el panel muestra indicadores y las tres gráficas
+00:02 +96: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:02 +97: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:02 +98: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:02 +99: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:02 +100: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/auth/auth_widget_test.dart: Acceso, expiración y acción de retorno
+00:02 +101: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/navigation_test.dart: Ruta /home, sesión false
+00:02 +102: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/navigation_test.dart: Ruta /home, sesión false
+00:02 +103: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +104: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:02 +105: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +106: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +107: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +108: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +109: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +110: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +111: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +112: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +113: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/search_trash_test.dart: Búsqueda, lista vacía y restauración con el mismo identificador
+00:03 +114: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/wallet_widget_test.dart: Editar desde el menú actualiza el título y el saldo
+00:03 +115: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/navigation_test.dart: Cierre desde el perfil
+00:03 +116: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/navigation_test.dart: Expiración en perfil
+00:04 +117: /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia08/Entrega/wallet_unsaac/test/navigation_test.dart: Las ramas conservan la sección elegida
+00:04 +118: All tests passed!

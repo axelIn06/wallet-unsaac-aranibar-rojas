@@ -1,0 +1,3 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=pe.edu.unsaac.wallet_unsaac/.MainActivity }

@@ -1,3 +1,35 @@
+# Wallet UNSAAC · Sesión 08 · Panel, gráficas y avance del proyecto (D4 / E3)
+
+[Informe LaTeX, PDF y capturas](informe/sesion-08/) · [Registros de verificación](evidencias/sesion-08/).
+
+Sobre la base de la Sesión 7 (CRUD reactivo + APIs REST de clima y tipo de cambio), la Sesión 8 añade la pestaña **Panel** (`/dashboard`) en el `StatefulShellRoute` con indicadores financieros, filtros por tipo y rango de fechas, y tres visualizaciones construidas con `fl_chart 1.3.2` a partir del mismo `MovementsBloc` sin duplicar la fuente de datos.
+
+### Cálculo en el dominio y filtros
+
+Toda la agregación vive en `lib/features/dashboard/domain/entities/dashboard_data.dart` (`DashboardCalculator`), sin importar `flutter/material.dart`, `fl_chart` ni Firestore:
+
+1. **Filtrar antes de agregar:** `DashboardFilter` (`type`, `from`, `to`) filtra `WalletSummary.movements` antes de sumar ingresos, egresos y saldo, garantizando coherencia entre indicadores, contador y gráficas.
+2. **Agregaciones y orden:** `byCategory` ordena categorías de mayor a menor monto; `byMonth` agrupa por año-mes en orden cronológico; `dailyBalances` (Reto 1) calcula el saldo acumulado diario; y `expenseComparison` (Reto 2) calcula la variación porcentual de egresos entre los dos últimos meses evitando la división por cero (`changePercent == null` si el mes anterior tuvo egresos iguales a cero).
+3. **Exportación CSV segura (Reto 3):** `DashboardCsvExporter.toCsv` genera `categoria,movimientos,total_soles` y lo copia al portapapeles sin incluir datos personales (correo, UID, tokens ni descripciones privadas).
+
+### Decisiones de diseño de gráficas
+
+- **Gráfico circular (`PieChart`):** muestra participación porcentual por categoría con paleta Material 3 y oculta etiquetas en sectores menores al 8 % para evitar solapamientos; la leyenda lista todas las categorías y montos.
+- **Gráfico de barras (`BarChart`):** compara ingresos y egresos por mes con eje Y desde cero, margen superior del 25 % (`maxY * 1.25`), etiquetas abreviadas (`nov 26`, `dic 26`) y grilla horizontal suave.
+- **Gráfico de líneas (`LineChart`, Reto 1):** muestra la evolución diaria del saldo acumulado con área sombreada y estado vacío explícito (`No hay datos para estos filtros.`).
+
+### Rendimiento y pruebas
+
+- Cada gráfica recibe `DashboardData` ya agregado (no listas crudas) y está envuelta en `RepaintBoundary` para aislar su repintado. El cálculo ocurre únicamente cuando cambia `WalletSummary` o `DashboardFilter`. Siguiendo la regla de medir antes de optimizar, para conjuntos mayores se perfilará con `flutter run --profile` en DevTools antes de introducir `Isolate` o memoización adicional.
+- **Verificación:** `flutter analyze --no-pub` sin observaciones y **118 pruebas aprobadas** (`test/dashboard_calculator_test.dart` y `test/dashboard_page_test.dart` incluidos).
+
+### Avance E3 (50 % del proyecto integrador), brechas y plan de cierre
+
+- **Demo de 5 minutos:** (1) Problema y usuario — 30 s; (2) Flujo en vivo: acceso, alta de movimiento, clima/tipo de cambio y pestaña Panel con filtros y exportación CSV — 2 min; (3) Arquitectura por capas, Firestore, APIs REST y `fl_chart` — 1 min; (4) Evidencias de 118 pruebas y reglas de seguridad — 45 s; (5) Brechas y plan de cierre — 45 s.
+- **Brechas y plan de cierre:** despliegue de reglas e índices en proyecto Firebase de producción (S9), perfilado de rendimiento con grandes volúmenes en `--profile` (S9) y pruebas de integración de extremo a extremo previas a la entrega final.
+
+---
+
 # Wallet UNSAAC · Sesión 07 · APIs REST y manejo de errores (D4)
 
 [Informe LaTeX, PDF y capturas](informe/sesion-07/) · [Registros de verificación](evidencias/sesion-07/).
