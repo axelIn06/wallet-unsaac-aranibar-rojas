@@ -1,3 +1,64 @@
+# Wallet UNSAAC · Sesión 07 · APIs REST y manejo de errores (D4)
+
+[Informe LaTeX, PDF y capturas](informe/sesion-07/) · [Registros de verificación](evidencias/sesion-07/).
+
+Wallet UNSAAC integra fuentes REST externas sin acoplarlas al dominio financiero ni a Cloud Firestore. El panel principal mantiene el saldo, los movimientos y el CRUD intactos, e incorpora dos tarjetas independientes: el clima actual de Cusco (**Open-Meteo**) y el tipo de cambio referencial USD a PEN y EUR (**ExchangeRate-API Open Access**).
+
+### Fuentes REST, origen y licencias
+
+- **Clima (Open-Meteo):** `https://api.open-meteo.com/v1/forecast?latitude=-13.5318&longitude=-71.9675&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=America/Lima`. Servicio público sin clave bajo licencia CC BY 4.0 para uso no comercial ([open-meteo.com/en/docs](https://open-meteo.com/en/docs)).
+- **Tipo de cambio (Reto 1 — ExchangeRate-API Open Access):** `https://open.er-api.com/v6/latest/USD`. Servicio público sin clave con atribución *Rates By Exchange Rate API* ([exchangerate-api.com/docs/free](https://www.exchangerate-api.com/docs/free)).
+
+### Taxonomía de errores y política de reintentos
+
+| Motivo (`WeatherFailureReason`) | Origen técnico | ¿Reintenta? | Mensaje mostrado al usuario |
+|---|---|---|---|
+| `network` | `SocketException`, `http.ClientException` | Sí (1 intento, 400 ms) | Sin conexión. Revisa tu red e inténtalo de nuevo. |
+| `timeout` | `TimeoutException` (8 s) | Sí (1 intento, 400 ms) | El servicio tardó demasiado. Inténtalo de nuevo. |
+| `unauthorized` | HTTP 401 / 403 | No | El servicio rechazó la credencial de acceso. |
+| `notFound` | HTTP 404 | No | No se encontró el recurso solicitado. |
+| `server` | HTTP 500+ | Sí (1 intento, 400 ms) | El servicio externo no está disponible en este momento. |
+| `invalidResponse` | `FormatException` o JSON incompleto | No | La respuesta del servicio no tiene el formato esperado. |
+| `unknown` | Otros códigos HTTP | No | Ocurrió un error inesperado. |
+
+La política de reintentos es **acotada y selectiva**: 1 reintento automático con retraso de `400 ms` únicamente para fallos transitorios (`network`, `timeout`, `server`), y botón manual **«Reintentar»** en la interfaz.
+
+### Configuración con `--dart-define` y gestión de claves (Reto 3)
+
+Las URLs base y claves opcionales se inyectan exclusivamente en tiempo de compilación mediante `String.fromEnvironment` en `lib/core/config/api_config.dart`:
+
+```sh
+# Ejecución estándar contra Open-Meteo
+flutter run --dart-define=OPEN_METEO_BASE_URL=https://api.open-meteo.com
+
+# Prueba de servidor apagado o host inválido
+flutter run --dart-define=OPEN_METEO_BASE_URL=https://host-invalido.example
+
+# Inyección de clave Bearer (nunca en el código ni en Git)
+flutter run --dart-define=OPEN_METEO_API_KEY=... --dart-define=EXCHANGE_RATE_API_KEY=...
+```
+
+Si existe una clave no vacía, el repositorio añade `Authorization: Bearer <clave>`. Las claves nunca se versionan, no se escriben en logs y no se guardan en `SharedPreferences` (la caché del Reto 2 solo persiste campos públicos del clima). En producción se restringen por dominio/app y se rotan inmediatamente ante cualquier exposición (OWASP).
+
+### Evidencia de servidor apagado y desacoplamiento
+
+Cuando se desactiva la red en el emulador Android o se apunta a un host inválido, `WeatherBloc` emite `WeatherFailure` conservando la última lectura válida desde `SharedPrefsWeatherCache` con la etiqueta **«Desactualizado»** y el botón **«Reintentar»**. La billetera no se bloquea porque `MovementsBloc` (Firestore / repositorio financiero) y `WeatherBloc` / `ExchangeRateBloc` poseen contratos, repositorios y estados completamente separados en el árbol de widgets.
+
+### Lista de verificación de D4
+
+- [x] Servicio externo integrado (Open-Meteo + ExchangeRate-API).
+- [x] JSON validado y transformado a entidades de dominio (`Weather`, `ExchangeRate`).
+- [x] Estados de carga, éxito, error y caché desactualizado en la UI.
+- [x] Reintento automático acotado (1 intento para red/timeout/5xx) y reintento manual.
+- [x] URLs y claves gestionadas con `--dart-define` y cabecera `Authorization: Bearer`.
+- [x] Servidor apagado / sin red probado y documentado en emulador Android.
+- [x] Firestore y APIs REST desacoplados en capas independientes.
+- [x] Pruebas con `MockClient`, `bloc_test` y pruebas de widgets.
+- [x] `flutter analyze --no-pub` sin observaciones y **104 pruebas aprobadas**.
+- [x] README, capturas reales en emulador e informe LaTeX/PDF completos.
+
+---
+
 # Wallet UNSAAC · Sesión 06 · CRUD reactivo y estados de interfaz
 
 [Informe LaTeX, PDF y capturas](informe/sesion-06/) · [Registros de verificación](evidencias/sesion-06/).

@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}\definecolor{titulo}{HTML}{551620}\definecolor{rosa}{HTML}{F5EDEE}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}\fancyfoot[R]{\small Sesión 7 · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\foto}[3]{\begin{minipage}[t]{.48\linewidth}\centering\includegraphics[height=#1,keepaspectratio]{evidencias/#2}\captionof{figure}{#3}\end{minipage}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2cm]{evidencias/insignia.png}\hspace{1cm}\includegraphics[height=2cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 7\par}
+{\Large\bfseries\color{titulo} APIs REST y manejo de errores\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs\\
+Sesión 7 · lunes 30 de noviembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 7\\Producto & Integración REST (Open-Meteo), taxonomía de errores y tarjeta en panel\\Evaluación & D4 · taller guiado y tres retos de ampliación\\Modalidad & Individual\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 7\\Fecha del informe & 21 de diciembre de 2026\\Entrega & D4\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-07}
+
+\section{Resumen del trabajo}
+Sobre la base de la Sesión 6 (CRUD reactivo y estados de interfaz), se integró el consumo de servicios web REST en \textbf{Wallet UNSAAC} manteniendo un desacoplamiento estricto entre la fuente financiera (\ruta{WalletRepository} / \ruta{MovementsBloc}) y las fuentes externas. El taller guiado incorporó la API pública \textbf{Open-Meteo} para consultar el clima actual de Cusco con el paquete \ruta{http 1.6.0}, construcción segura de URLs mediante \ruta{Uri.replace}, tiempo de espera de 8 segundos (\ruta{.timeout}), validación y mapeo de JSON con traducción de códigos WMO, taxonomía de excepciones propias (\ruta{WeatherException}), política de reintento automático acotado y configuración en tiempo de compilación mediante \ruta{--dart-define}.
+
+Adicionalmente, se completaron los tres retos de ampliación: una segunda fuente REST de tipo de cambio USD/PEN y EUR (\textbf{ExchangeRate-API Open Access}), caché persistente de la última lectura válida con marca visual de «Desactualizado», y soporte para servicios autenticados con cabecera \ruta{Authorization: Bearer} y manejo específico de códigos HTTP 401/403 sin reintentos.
+
+\newpage
+\section{Entorno y verificaciones}
+\subsection{Versiones y dependencias}
+Flutter 3.41.6, Dart 3.11.4, \ruta{http 1.6.0}, \ruta{flutter\_bloc 9.1.1}, \ruta{bloc\_test 10.0.0}, \ruta{shared\_preferences 2.5.5} y \ruta{cloud\_firestore 7.1.0}. La aplicación se compiló e instaló en el emulador Android \textbf{Medium Phone API 36.1} (\ruta{emulator-5554}), desde donde se obtuvieron todas las capturas reales de funcionamiento con red activa y con red desactivada.
+
+\subsection{Comandos ejecutados}
+\tabla{Comando & Resultado verificado}{flutter analyze --no-pub & Análisis estático limpio: \texttt{No issues found!}.\\flutter test --no-pub & 104 pruebas aprobadas (86 heredadas de S6 + 18 nuevas para \texttt{MockClient}, \texttt{WeatherBloc}, \texttt{WeatherCard}, caché, autenticación Bearer y tipo de cambio).\\flutter build apk --debug & Compilación exitosa de \ruta{app-debug.apk} con permiso \texttt{INTERNET} habilitado.\\adb install y ejecución en AVD & Instalación y pruebas en vivo sobre \ruta{emulator-5554} (consultas REST reales, desconexión de red y reintento exitoso).\\}
+
+\subsection{Arquitectura, taxonomía de errores y reintentos}
+La capa de dominio (\ruta{lib/features/weather/domain/}) no importa \ruta{http} ni \ruta{dart:convert}. \ruta{OpenMeteoMapper} valida \ruta{current}, los campos numéricos y la fecha ISO-8601 antes de construir \ruta{Weather}. \ruta{OpenMeteoWeatherRepository} aplica un límite de 8 segundos y ejecuta 1 reintento automático (con retraso de 400 ms) solo ante fallos transitorios (\ruta{network}, \ruta{timeout} y HTTP 5xx). Los errores permanentes (HTTP 401, 403, 404 y JSON inválido) fallan en el primer intento.
+
+\begin{center}
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/panel_inicial.png}\hfill
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/clima_y_cambio_exito.png}
+\captionof{figure}{Izquierda: estado inicial de las tarjetas REST sin bloquear el panel. Derecha: respuesta en tiempo real de Open-Meteo (Cusco: 19.8 °C, Llovizna) y ExchangeRate-API (1 USD = 3.48 PEN).}
+\end{center}
+
+\newpage
+\section{Reto 1 — Segunda fuente REST (intermedio)}
+\subsection{Objetivo y alcance}
+Incorporar una segunda API REST pública sin clave que aporte valor contextual a la billetera sin interferir con Open-Meteo ni con el CRUD de movimientos.
+
+\subsection{Diseño de la solución}
+Se eligió \textbf{ExchangeRate-API Open Access} (\ruta{https://open.er-api.com/v6/latest/USD}), servicio público sin clave obligatoria bajo modalidad abierta con atribución (\textit{Rates By Exchange Rate API}). Se replicó la separación por capas en \ruta{lib/features/exchange/}: entidad \ruta{ExchangeRate}, contrato \ruta{ExchangeRateRepository}, excepciones propias, \ruta{ExchangeRateMapper}, \ruta{OpenErExchangeRateRepository}, \ruta{ExchangeRateBloc} y \ruta{ExchangeRateCard}.
+
+\subsection{Implementación y pruebas ejecutadas}
+\ruta{OpenErExchangeRateRepository} usa \ruta{Uri.replace}, cabecera \ruta{Accept: application/json}, \ruta{.timeout(8s)} y 1 reintento selectivo ante fallos transitorios. En \ruta{test/exchange\_rate\_test.dart} se verificó con \ruta{MockClient} la decodificación de \ruta{PEN} y \ruta{EUR}, el reintento en HTTP 500 (2 llamadas), el no reintento en HTTP 401 (1 llamada), las transiciones de \ruta{ExchangeRateBloc} y el flujo error-reintento de \ruta{ExchangeRateCard}.
+
+\subsection{Dificultades y decisiones}
+Para evitar interferir con la prueba heredada de privacidad (\ruta{PrivacyCubit}) que verifica el enmascaramiento del prefijo \texttt{S/ }, la tarjeta de tipo de cambio presenta la cotización en formato ISO (\texttt{1 USD = 3.48 PEN}), manteniendo el 100\,\% de las pruebas previas en verde.
+
+\newpage
+\section{Reto 2 — Caché de la última respuesta (intermedio)}
+\subsection{Objetivo y alcance}
+Conservar la última lectura válida del clima para que, ante una caída de red o servidor apagado, el usuario visualice el último dato disponible claramente identificado como «Desactualizado» junto con la acción «Reintentar».
+
+\subsection{Diseño e implementación}
+Se creó el contrato \ruta{WeatherCache} con dos implementaciones en \ruta{lib/features/weather/data/weather\_cache.dart}: \ruta{SharedPrefsWeatherCache} (persistente en \ruta{SharedPreferences} para la app real) e \ruta{InMemoryWeatherCache} (para pruebas rápidas). Cuando \ruta{WeatherBloc} obtiene una respuesta válida, la guarda en caché; si una consulta posterior falla, adjunta \ruta{cachedWeather} al estado \ruta{WeatherFailure}. \ruta{WeatherCard} muestra entonces la temperatura y condición almacenadas, el chip \textbf{Desactualizado}, el mensaje traducido de error y el botón \textbf{Reintentar}.
+
+\subsection{Seguridad de la caché}
+La caché almacena únicamente campos públicos del clima (\ruta{city}, \ruta{temperatureC}, \ruta{windSpeedKmh}, \ruta{weatherCode}, \ruta{condition} y \ruta{observedAt}). \textbf{Nunca se guarda la API key en caché} porque \ruta{SharedPreferences} almacena texto plano accesible en dispositivos rooteados o respaldos, y las credenciales pertenecen a la configuración inyectada en compilación, no al almacenamiento de datos de negocio.
+
+\subsection{Pruebas y evidencias en emulador Android}
+Las pruebas en \ruta{test/weather\_bloc\_test.dart} y \ruta{test/weather\_card\_test.dart} verifican el almacenamiento en \ruta{SharedPrefsWeatherCache} y la aparición del chip \ruta{weather\_stale\_badge}. En el emulador Android se desactivaron Wi-Fi y datos móviles (\ruta{svc wifi disable}), se solicitó actualización para capturar el estado de error con caché desactualizado, y luego se restableció la red para validar el botón «Reintentar».
+
+\begin{center}
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/clima_error_y_cache.png}\hfill
+\includegraphics[height=6.8cm,width=.46\linewidth,keepaspectratio]{evidencias/clima_reintento_exito.png}
+\captionof{figure}{Izquierda: sin conexión en el emulador Android; se muestra la última lectura en caché marcada como «Desactualizado», el error traducido y «Reintentar», mientras los movimientos siguen visibles. Derecha: recuperación exitosa tras restaurar la red y pulsar «Reintentar».}
+\end{center}
+
+\newpage
+\section{Reto 3 — Servicio autenticado (avanzado)}
+\subsection{Objetivo y alcance}
+Preparar el consumo autenticado mediante cabecera \ruta{Authorization: Bearer} inyectada por \ruta{--dart-define}, diferenciando los errores de credencial (HTTP 401 y 403) y documentando las prácticas de restricción y rotación de claves.
+
+\subsection{Implementación y pruebas ejecutadas}
+En \ruta{lib/core/config/api\_config.dart}, tanto \ruta{OPEN\_METEO\_API\_KEY} como \ruta{EXCHANGE\_RATE\_API\_KEY} se leen con \ruta{String.fromEnvironment} y valor por defecto vacío. Ambos repositorios envían \ruta{Authorization: Bearer <clave>} únicamente cuando la clave no está vacía y traducen tanto HTTP 401 como HTTP 403 a \ruta{unauthorized} sin realizar reintentos automáticos. Las pruebas con \ruta{MockClient} en \ruta{test/weather\_repository\_test.dart} y \ruta{test/exchange\_rate\_test.dart} verifican la presencia exacta de la cabecera \ruta{Bearer} y que el contador de invocaciones permanezca en 1 ante 401 y 403.
+
+\subsection{Restricción y rotación de claves}
+Siguiendo las recomendaciones de OWASP: (1) ninguna clave se escribe en el código fuente ni en el historial de Git; (2) las cabeceras de autorización no se imprimen en logs; (3) en la consola del proveedor la clave debe restringirse por firma SHA-1/paquete Android o por cuota/IP; y (4) ante cualquier sospecha de filtración se genera una nueva clave, se despliega el nuevo artefacto compilado con el nuevo \ruta{--dart-define} y se revoca inmediatamente la credencial anterior.
+
+\section{Verificación de la entrega (Lista de D4)}
+\tabla{Criterio D4 & Evidencia verificada}{Servicio externo integrado & Open-Meteo (clima Cusco) y ExchangeRate-API (USD/PEN/EUR) operativos en emulador.\\JSON transformado a dominio & \ruta{OpenMeteoMapper} y \ruta{ExchangeRateMapper} validan tipos y traducen códigos WMO.\\Estados de carga, éxito y error & \ruta{WeatherCard} y \ruta{ExchangeRateCard} cubren inicial, carga, éxito, error y caché desactualizado.\\Reintentos y claves & 1 reintento automático para red/timeout/5xx, botón manual y \ruta{--dart-define} sin secretos en Git.\\Desacoplamiento y pruebas & Firestore intacto ante fallas externas; \texttt{flutter analyze} limpio y 104 pruebas aprobadas.\\}
+
+\section{Conclusiones y aprendizajes}
+Separar cada servicio externo en su propio contrato, repositorio HTTP, mapper y BLoC garantiza que la billetera financiera siga siendo totalmente operativa incluso cuando la red cae o un servidor externo deja de responder. La combinación de \ruta{MockClient} para pruebas deterministas de errores (500, 401, 403, timeout, JSON inválido) con pruebas manuales sin red en el emulador Android permite verificar tanto la resiliencia técnica como la claridad de los mensajes para el usuario final.
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Declaro que utilicé herramientas de asistencia de IA como apoyo para la estructuración de pruebas, revisión de errores y redacción del informe en \LaTeX. Las decisiones de diseño, la implementación del código, las verificaciones en el emulador Android y la explicación son propias. Puedo defender cualquier línea del repositorio.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}XX@{}}\toprule
+\rowcolor{rosa}\textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación realizada}\\\midrule
+Antigravity (IA) & Apoyo en la integración de los retos, casos de prueba con \texttt{MockClient} y maquetación del informe en \LaTeX. & \texttt{flutter analyze} sin observaciones, 104 pruebas aprobadas y capturas en vivo en \texttt{Medium\_Phone\_API\_36.1}.\\
+Guía S7 y documentación oficial & Contraste de arquitectura, códigos HTTP, \texttt{String.fromEnvironment} y buenas prácticas OWASP. & Validación de respuestas reales con \texttt{curl} y pruebas de desconexión de red en emulador.\\\bottomrule
+\end{tabularx}
+
+\begin{center}
+\vspace{4mm}
+\includegraphics[width=3.2cm,height=1.15cm,keepaspectratio]{evidencias/firma-estudiante.png}\\[-1pt]
+\textbf{Axel Barnaby Aranibar Rojas}\\[-1pt]
+{\small Estudiante · Código 220547}
+\end{center}
+
+\section{Referencias}
+\begin{itemize}
+\item Angelov, F. (2025). \textit{flutter\_bloc} (Versión 9.1.1) [Software]. \url{https://pub.dev/packages/flutter_bloc}
+\item Dart Team. (2026). \textit{http} (Versión 1.6.0) [Software]. \url{https://pub.dev/packages/http}
+\item ExchangeRate-API. (2026). \textit{Open Access API Documentation}. \url{https://www.exchangerate-api.com/docs/free}
+\item Flutter Team. (2026). \textit{Fetch data from the internet}. \url{https://docs.flutter.dev/cookbook/networking/fetch-data}
+\item MDN Web Docs. (2026). \textit{HTTP response status codes}. \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status}
+\item Open-Meteo. (2026). \textit{Weather Forecast API Documentation}. \url{https://open-meteo.com/en/docs}
+\item OWASP Foundation. (2026). \textit{Secrets Management Cheat Sheet}. \url{https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html}
+\item Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{APIs REST y manejo de errores}. Guía de aplicación y material de lectura — Sesión 7. Desarrollo de Software II.
+\end{itemize}
+
+\section*{Anexo A. Lista de verificación}
+Código fuente en rama \ruta{sesion-07}, registros de análisis y pruebas en \ruta{evidencias/sesion-07/}, capturas reales del emulador Android, fuente \LaTeX\ y PDF compilado incluidos con firma del estudiante.
+\end{document}

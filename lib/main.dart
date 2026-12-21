@@ -12,6 +12,7 @@ import 'app.dart';
 import 'core/config/firebase_bootstrap.dart';
 import 'core/theme/theme_preferences.dart';
 import 'features/wallet/data/repositories/in_memory_wallet_repository.dart';
+import 'features/weather/data/weather_cache.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,8 @@ Future<void> main() async {
   final firebaseStatus = emulator
       ? FirebaseStatus.connected
       : await FirebaseBootstrap.initialize();
-  final preferences = ThemePreferences(await SharedPreferences.getInstance());
+  final sharedPrefs = await SharedPreferences.getInstance();
+  final preferences = ThemePreferences(sharedPrefs);
   const evidenceMode = bool.fromEnvironment('DEMO_ERROR');
   final isFirebase = emulator || firebaseStatus == FirebaseStatus.connected;
   if (firebaseStatus == FirebaseStatus.error && !emulator) {
@@ -65,6 +67,7 @@ Future<void> main() async {
           : FirebaseAuthRepository(auth),
       preferences: preferences,
       initialMode: preferences.loadMode(),
+      weatherCache: SharedPrefsWeatherCache(sharedPrefs),
       createWalletRepository: () => db != null
           ? FirestoreWalletRepository(db, auth!.currentUser!.uid)
           : InMemoryWalletRepository(

@@ -19,6 +19,8 @@ import '../widgets/balance_card.dart';
 import '../widgets/firebase_status_card.dart';
 import '../widgets/movement_tile.dart';
 import '../widgets/seed_color_sheet.dart';
+import '../../../exchange/presentation/widgets/exchange_rate_card.dart';
+import '../../../weather/presentation/widgets/weather_card.dart';
 
 class WalletHomePage extends StatelessWidget {
   const WalletHomePage({
@@ -340,6 +342,11 @@ class _WalletContentState extends State<_WalletContent> {
               );
             },
           ),
+          const SliverToBoxAdapter(child: SizedBox(height: 12)),
+          const SliverToBoxAdapter(child: WeatherCard()),
+          const SliverToBoxAdapter(child: SizedBox(height: 12)),
+          const SliverToBoxAdapter(child: ExchangeRateCard()),
+          const SliverToBoxAdapter(child: SizedBox(height: 12)),
           SliverToBoxAdapter(
             child: FirebaseStatusCard(status: widget.firebaseStatus),
           ),
