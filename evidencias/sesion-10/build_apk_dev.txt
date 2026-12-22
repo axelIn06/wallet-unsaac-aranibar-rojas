@@ -1,0 +1,53 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 93.0.0 (112.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 10.0.1 (14.8.0 available)
+  bloc 9.2.1 (9.2.3 available)
+  bloc_test 10.0.0 (10.0.2 available)
+  cli_util 0.6.0 (0.6.2 available)
+  clock 1.1.2 (1.1.3 available)
+  cloud_firestore 7.1.0 (7.3.0 available)
+  cloud_firestore_platform_interface 8.1.0 (8.3.0 available)
+  cloud_firestore_web 5.8.0 (5.10.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  equatable 2.1.0 (3.0.0 available)
+  firebase_auth 7.0.1 (7.2.0 available)
+  firebase_auth_platform_interface 9.1.2 (9.3.0 available)
+  firebase_auth_web 6.3.2 (6.5.0 available)
+  firebase_core 5.1.0 (5.3.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.3.0 available)
+  flutter_bloc 9.1.1 (9.1.4 available)
+  frontend_server_client 4.1.0 (4.2.0 available)
+  go_router 17.5.0 (18.2.1 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  platform 3.1.6 (3.2.0 available)
+  provider 6.1.5+1 (6.1.6 available)
+  shared_preferences_android 2.4.23 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test 1.30.0 (1.34.0 available)
+  test_api 0.7.10 (0.7.16 available)
+  test_core 0.6.16 (0.6.22 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+41 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDevRelease'...                     
+Expected to find fonts for (packages/cupertino_icons/CupertinoIcons, MaterialIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 7832 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Expected to find fonts for (packages/cupertino_icons/CupertinoIcons, MaterialIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 7832 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleDevRelease'...                        61.8s
+✓ Built build/app/outputs/flutter-apk/app-dev-release.apk (56.8MB)

@@ -1,0 +1,189 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=20mm,right=20mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}
+\definecolor{titulo}{HTML}{551620}
+\definecolor{rosa}{HTML}{F5EDEE}
+\definecolor{borde}{HTML}{D6C3C7}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}
+\fancyfoot[R]{\small Sesión 10 (E4) · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\captura}[2][14.6cm]{\fboxsep=2.5pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[height=#1,width=.46\linewidth,keepaspectratio]{#2}}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2.1cm]{evidencias/insignia.png}\hspace{1.2cm}\includegraphics[height=2.1cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME FINAL — SESIÓN 10\par}
+{\Large\bfseries\color{titulo} Publicación en Google Play y cierre\\Wallet UNSAAC (Entregable E4)\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Firma release, Android App Bundle, Play Console y sustentación final\\
+Sesión 10 · miércoles 16 de diciembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 10 (cierre)\\Producto & \textbf{Wallet UNSAAC} (\cmd{10.0.0+10}), AAB firmado/ofuscado, flavors \cmd{dev}/\cmd{prod}, CI/CD y documentación E4\\Evaluación & E4: producto final, AAB firmado, repositorio, manuales, guion de video, póster y sustentación\\Modalidad & Individual · taller guiado, tres retos y cierre del proyecto integrador\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 10 (cierre)\\Fecha del informe & 22 de diciembre de 2026\\Entrega & E4 (rama \ruta{sesion-10}, versión \cmd{10.0.0+10})\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-10}
+
+\section{Resumen del trabajo}
+Sobre la base verificada de la Sesión 9 (\cmd{flutter analyze} limpio, 133 pruebas aprobadas y 84.9\,\% de cobertura), se preparó \textbf{Wallet UNSAAC} para su distribución profesional en \textbf{Google Play}. Se actualizó el versionado a \cmd{10.0.0+10} (\cmd{versionName = 10.0.0}, \cmd{versionCode = 10}), se generó un almacén de claves RSA de 2\,048 bits (\ruta{android/keystore/wallet-unsaac.jks}) con su plantilla versionada \ruta{android/key.properties.example} y su configuración real local \ruta{android/key.properties} excluida de Git.
+
+En \ruta{android/app/build.gradle.kts} se implementó la firma condicional de \cmd{release} y los \textit{flavors} aislados \cmd{dev} (\ruta{pe.edu.unsaac.wallet_unsaac.dev}) y \cmd{prod} (\ruta{pe.edu.unsaac.wallet_unsaac}). Se compiló y verificó criptográficamente el \textbf{Android App Bundle} ofuscado (\ruta{app-prod-release.aab}, 44\,MB, \cmd{targetSdkVersion = 36}) junto con los símbolos en \ruta{build/symbols/}, y se instalaron los paquetes \cmd{prod} y \cmd{dev} en el emulador Android \textbf{Medium Phone API 36.1} para validar de extremo a extremo el flujo en modo release. Finalmente, se elaboraron los activos gráficos para la ficha de Play Console (ícono $512 \times 512$ y gráfico destacado $1024 \times 500$), el flujo de integración continua en GitHub Actions (\ruta{.github/workflows/ci_release.yml}) y toda la documentación exigida por el entregable \textbf{E4} (manual de usuario, manual técnico, guion de video, estructura del póster, política de privacidad, guía de publicación y defensa individual).
+
+\section{Firma criptográfica, compilación del AAB y verificaciones}
+\subsection{Configuración de firma y resguardo de credenciales}
+\begin{itemize}
+\item \textbf{Almacén de claves (Paso 3):} generado mediante \cmd{keytool} con algoritmo RSA 2\,048 bits, validez de 10\,000 días y alias \cmd{wallet-unsaac} bajo el titular \cmd{CN=Axel Barnaby Aranibar Rojas, OU=EPIIS, O=UNSAAC, L=Cusco, ST=Cusco, C=PE}.
+\item \textbf{Plantilla y exclusión en Git (Paso 4):} \ruta{android/key.properties.example} documenta las cuatro claves requeridas (\cmd{storePassword}, \cmd{keyPassword}, \cmd{keyAlias}, \cmd{storeFile=../keystore/wallet-unsaac.jks}). Se confirmó mediante \cmd{git check-ignore -v} y \cmd{python3 tool/secret\_scan.py} que ni \ruta{android/key.properties}, ni \ruta{wallet-unsaac.jks}, ni \ruta{build/symbols/} son rastreados por Git (\textbf{0 secretos expuestos}).
+\item \textbf{Firma condicional en Gradle (Paso 5):} \ruta{android/app/build.gradle.kts} carga \ruta{key.properties} cuando existe para aplicar \cmd{signingConfigs.getByName(\textquotedbl release\textquotedbl)}; solo utiliza \cmd{debug} en entornos locales sin llaves para no bloquear el desarrollo, garantizando que ningún AAB subido a Play lleve firma de depuración.
+\end{itemize}
+
+\subsection{Resultados de compilación y verificación técnica}
+\tabla{Verificación ejecutada & Resultado real documentado}{\cmd{flutter analyze {-}{-}no-pub} & \cmd{No issues found!} (0 advertencias ni errores).\\\cmd{flutter test {-}{-}no-pub} & \cmd{+133: All tests passed!} (incluyendo \cmd{mocktail}, casos límite y benchmark).\\\cmd{flutter build appbundle {-}{-}release {-}{-}flavor prod {-}{-}obfuscate {-}{-}split-debug-info=build/symbols} & Generó \ruta{build/app/outputs/bundle/prodRelease/app-prod-release.aab} (\textbf{44\,MB}) y símbolos \cmd{arm} (2.7\,MB), \cmd{arm64} (3.2\,MB) y \cmd{x64} (3.1\,MB).\\\cmd{jarsigner -verify -certs app-prod-release.aab} & \textbf{\cmd{jar verified.}} Firma válida emitida por el keystore de release.\\\cmd{apksigner verify {-}{-}print-certs app-prod-release.apk} & Certificado \cmd{CN=Axel Barnaby Aranibar Rojas, OU=EPIIS, O=UNSAAC}; huella SHA-256 \cmd{ddb7bab3 d327dccb d07bf637 f63fb713 e8820752 409c5ec4 48f4755a 264fffdf}.\\\cmd{aapt2 dump badging} (\cmd{prod} y \cmd{dev}) & \cmd{prod}: \ruta{pe.edu.unsaac.wallet_unsaac}, \cmd{versionCode='10'}, \cmd{versionName='10.0.0'}, \cmd{targetSdkVersion='36'}. \cmd{dev}: \ruta{pe.edu.unsaac.wallet_unsaac.dev}, \cmd{versionName='10.0.0-dev'}.\\\cmd{python3 tool/secret\_scan.py} & \textbf{LIMPIO}: 0 archivos sensibles y 0 secretos en árbol e historial Git.\\}
+
+\clearpage
+\section{Activos gráficos y declaración para Google Play Console}
+Se diseñaron los recursos gráficos exactos exigidos por Google Play Console (Paso 8) y se redactó la política de privacidad (\ruta{docs/politica_privacidad.md}) alineada con el formulario de Seguridad de los datos (Paso 9).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\fboxsep=3pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[height=5.2cm,keepaspectratio]{evidencias/icon_512x512.png}}\hspace{8mm}
+\fboxsep=3pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[height=5.2cm,keepaspectratio]{evidencias/feature_graphic_1024x500.png}}
+\captionof{figure}{Activos gráficos listos para la ficha de Google Play Console (\ruta{store_assets/}). Izquierda: ícono de la aplicación en formato PNG $512 \times 512$ px. Derecha: gráfico destacado en formato PNG $1024 \times 500$ px.}
+\end{minipage}
+\end{center}
+
+\subsection{Declaración de Seguridad de los datos (Data Safety)}
+\tabla{Dato recopilado & Propósito, cifrado y política de compartición}{Correo electrónico & \textbf{Uso:} autenticación y gestión de sesión. \textbf{Compartido:} No. \textbf{Cifrado en tránsito:} Sí (HTTPS/TLS).\\Movimientos financieros & \textbf{Uso:} funcionalidad central de la billetera y el panel. \textbf{Compartido:} No. Aislado por \cmd{uid} en Firestore.\\Ubicación aproximada (Cusco) & \textbf{Uso:} consulta del clima actual en Open-Meteo mediante coordenadas fijas; no solicita permiso GPS. \textbf{Compartido:} No.\\}
+
+\subsection{Pasos manuales en Play Console (cuenta de desarrollador)}
+La compilación firmada (\ruta{app-prod-release.aab}), los activos de tienda, las capturas y las declaraciones quedaron 100\,\% preparados. La creación de la app en \textbf{Google Play Console}, la aceptación de declaraciones legales, la clasificación de contenido y la subida del \ruta{.aab} a \textbf{Pruebas → Prueba interna} requieren iniciar sesión con una cuenta de desarrollador de Google Play (cuenta del docente o del estudiante) y se documentan paso a paso en \ruta{docs/publicacion.md} y \ruta{docs/checklist_publicacion.md}.
+
+\clearpage
+\section{Verificación del build release firmado y flavors en Android}
+Se instalaron simultáneamente \ruta{app-prod-release.apk} (\cmd{Wallet UNSAAC}, 53.1\,MB) y \ruta{app-dev-release.apk} (\cmd{Wallet UNSAAC Dev}, 56.8\,MB) sobre el emulador Android \textbf{Medium Phone API 36.1} (\ruta{emulator-5554}), verificando la instalación limpia, el aislamiento de paquetes y el flujo completo de usuario en modo release ofuscado.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[14.4cm]{evidencias/01_app_info_prod_v10.png}\hfill
+\captura[14.4cm]{evidencias/10_flavor_dev_app_info.png}
+\captionof{figure}{Verificación de paquetes e identidad de versión en Android (\textit{App info}). Izquierda: build firmado \cmd{prod} (\ruta{pe.edu.unsaac.wallet_unsaac}) mostrando \cmd{version 10.0.0} y cero permisos invasivos solicitados. Derecha: flavor aislado \cmd{dev} (\cmd{Wallet UNSAAC Dev}, \ruta{pe.edu.unsaac.wallet_unsaac.dev}) coexistiendo en el mismo dispositivo.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/02_launcher_flavors_prod_dev.png}\hfill
+\captura[15.2cm]{evidencias/03_release_login.png}
+\captionof{figure}{Izquierda: cajón de aplicaciones de Android mostrando ambos sabores (\cmd{Wallet UNSAAC} y \cmd{Wallet UNSAAC Dev}) instalados lado a lado junto a Google Play Store (Reto 3). Derecha: pantalla de acceso del APK release firmado y ofuscado.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/04_release_home.png}\hfill
+\captura[15.2cm]{evidencias/05_release_clima_cambio_vivo.png}
+\captionof{figure}{Verificación funcional en el build release firmado. Izquierda: pantalla Inicio con saldo (\cmd{S/ 1,274.60}), ingresos, egresos, filtros y lista de movimientos. Derecha: consultas REST reales en vivo sobre HTTPS — Clima en Cusco (\cmd{21.6 °C · Llovizna}) y Tipo de cambio referencial (\cmd{1 USD = 3.47 PEN · EUR 0.93}).}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/06_release_panel_pie.png}\hfill
+\captura[15.2cm]{evidencias/07_release_panel_barras_linea.png}
+\captionof{figure}{Pestaña Panel en el build release firmado (\cmd{10.0.0+10}). Izquierda: indicadores agregados y gráfico circular de distribución por categoría. Derecha: gráfico de barras comparativo mensual y curva de saldo acumulado diario.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/08_release_panel_egresos_csv.png}\hfill
+\captura[15.2cm]{evidencias/09_release_perfil.png}
+\captionof{figure}{Izquierda: filtro «Egresos» activo en el build release con exportación exitosa del resumen agregado a CSV (\textit{«Resumen CSV copiado (4 categorías)»}) y vista previa segura del portapapeles sin datos personales. Derecha: pestaña Mi perfil con la cuenta autenticada y menú de sesión.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Retos de ampliación (Paso 14)}
+\subsection{Reto 1 — Publicación pública controlada (avanzado)}
+Se documentó en \ruta{docs/publicacion.md} el flujo de promoción desde la \textbf{pista de prueba interna} hacia \textbf{prueba cerrada} y \textbf{producción}, contemplando el cumplimiento de \cmd{targetSdkVersion = 36}, la declaración de Seguridad de datos sin datos reales de terceros y los tiempos de revisión de Google Play (horas a días, planificados con anticipación a la entrega).
+
+\subsection{Reto 2 — Integración continua (intermedio)}
+Se implementó el flujo automatizado \ruta{.github/workflows/ci_release.yml} en GitHub Actions con dos etapas encadenadas:
+\begin{enumerate}
+\item \textbf{\cmd{quality}:} instala Flutter estable, ejecuta \cmd{flutter analyze {-}{-}no-pub}, corre las 133 pruebas con \cmd{flutter test {-}{-}no-pub {-}{-}coverage} y audita el repositorio con \cmd{python3 tool/secret\_scan.py}.
+\item \textbf{\cmd{build-aab}:} decodifica opcionalmente \cmd{KEYSTORE\_BASE64} y \cmd{KEY\_PROPERTIES} desde GitHub Secrets, inyecta endpoints mediante \cmd{{-}{-}dart-define}, compila el AAB ofuscado (\cmd{{-}{-}flavor prod}) y publica tanto \ruta{app-prod-release.aab} como \ruta{build/symbols/} como artefactos privados de la ejecución.
+\end{enumerate}
+
+\subsection{Reto 3 — Flavors de entorno (intermedio)}
+En \ruta{android/app/build.gradle.kts} se creó la dimensión \cmd{env} con dos sabores: \cmd{prod} (\ruta{pe.edu.unsaac.wallet_unsaac}, nombre \cmd{Wallet UNSAAC}) y \cmd{dev} (\ruta{pe.edu.unsaac.wallet_unsaac.dev}, nombre \cmd{Wallet UNSAAC Dev}, sufijo \cmd{-dev}), consumiendo \cmd{android:label="\$\{appName\}"} en \ruta{AndroidManifest.xml} e inyectando URLs/claves mediante \cmd{{-}{-}dart-define}. Como prueban las Figuras~2 y~3, ambas aplicaciones se instalan y almacenan sus datos de forma completamente aislada en el mismo emulador.
+
+\section{Documentación del entregable E4 y sustentación individual}
+\tabla{Archivo creado & Contenido y propósito en E4}{\ruta{docs/publicacion.md} & Guía de firma, compilación AAB, Play Console, Retos 1–3, tabla de errores frecuentes y respuestas a las 7 preguntas de defensa individual (Paso 13).\\\ruta{docs/checklist_publicacion.md} & Lista de 13 puntos diferenciando verificaciones locales aprobadas (11/13) y pasos manuales en Play Console (2/13).\\\ruta{docs/manual_usuario.md} & Guía paso a paso para estudiantes: acceso, billetera, clima, tipo de cambio, panel/CSV, perfil, ajustes y solución de problemas.\\\ruta{docs/manual_tecnico.md} & Arquitectura limpia + BLoC, estructura de carpetas, \cmd{{-}{-}dart-define}, suite de 133 pruebas, flavors, firma Gradle y CI/CD.\\\ruta{docs/guion_video.md} & Guion estructurado en 6 bloques (4\,min 15\,s) cubriendo el flujo real en vivo y las evidencias técnicas.\\\ruta{docs/poster.md} & Estructura lista para diagramar el póster A1: problema, usuario, solución, arquitectura, evidencias y códigos QR.\\\ruta{docs/politica_privacidad.md} & Política de privacidad coherente con Data Safety lista para enlazar en Play Console.\\}
+
+\section{Verificación de la entrega (Lista de E4)}
+\tabla{Criterio de E4 & Estado y evidencia verificada}{Producto completo en dispositivo & \textbf{Cumple.} APK release firmado (\cmd{10.0.0+10}) verificado de extremo a extremo en \ruta{emulator-5554}.\\AAB firmado y ofuscado & \textbf{Cumple.} \ruta{app-prod-release.aab} (44\,MB) verificado con \cmd{jarsigner} + símbolos en \ruta{build/symbols/}.\\Repositorio, README y commits & \textbf{Cumple.} Ramas \ruta{sesion-09} y \ruta{sesion-10} limpias, \cmd{secret\_scan.py} con 0 hallazgos.\\Manuales, video, póster y defensa & \textbf{Cumple.} Todos los documentos en \ruta{docs/} y activos gráficos en \ruta{store_assets/}.\\Pista interna en Play Console & \textbf{Listo para acción manual.} AAB, ícono $512 \times 512$, gráfico $1024 \times 500$, política de privacidad y tabla Data Safety preparados para subir en la cuenta de desarrollador.\\}
+
+\section{Conclusiones y aprendizajes}
+Cerrar el ciclo completo de ingeniería de software móvil —desde la arquitectura limpia y las pruebas automatizadas hasta la firma criptográfica, ofuscación, flavors aislados, CI/CD y preparación de la ficha de Google Play— demuestra que publicar una aplicación confiable exige rigor mucho antes de presionar «Subir AAB». Separar las credenciales locales (\ruta{key.properties} y \ruta{wallet-unsaac.jks}) del repositorio, conservar los símbolos de ofuscación y validar cada paquete firmado con \cmd{jarsigner}, \cmd{apksigner} y \cmd{aapt2} evita los rechazos más frecuentes en Play Console y deja el producto listo para su despliegue en pista interna.
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Declaro que utilicé herramientas de asistencia de IA (Antigravity) para consulta de documentación, configuración de firma Gradle, flujo CI/CD, generación de activos gráficos y maquetación del informe en \LaTeX. Las decisiones de diseño, las verificaciones en el emulador Android, la compilación del AAB firmado y la sustentación son propias. Puedo defender cualquier línea del repositorio.
+
+\begin{center}
+\vspace{4mm}
+\includegraphics[width=3.2cm,height=1.15cm,keepaspectratio]{evidencias/firma-estudiante.png}\\[-1pt]
+\textbf{Axel Barnaby Aranibar Rojas}\\[-1pt]
+{\small Estudiante · Código 220547}
+\end{center}
+
+\section{Referencias}
+\begin{itemize}
+\item Android Developers. (2026a). \textit{About Android App Bundles}. \url{https://developer.android.com/guide/app-bundle}
+\item Android Developers. (2026b). \textit{bundletool}. \url{https://developer.android.com/tools/bundletool}
+\item Android Developers. (2026c). \textit{Meet Google Play's target API level requirement}. \url{https://developer.android.com/google/play/requirements/target-sdk}
+\item Android Developers. (2026d). \textit{Sign your app}. \url{https://developer.android.com/studio/publish/app-signing}
+\item Android Developers. (2026e). \textit{Version your app}. \url{https://developer.android.com/studio/publish/versioning}
+\item Flutter Team. (2026). \textit{Obfuscate Dart code}. \url{https://docs.flutter.dev/deployment/obfuscate}
+\item Google. (2026a). \textit{Build and release an Android app}. \url{https://docs.flutter.dev/deployment/android}
+\item Google. (2026b). \textit{Create and set up your app}. Play Console Help. \url{https://support.google.com/googleplay/android-developer/answer/9859152}
+\item Google. (2026c). \textit{Prepare and roll out a release}. Play Console Help. \url{https://support.google.com/googleplay/android-developer/answer/9859348}
+\item Google. (2026d). \textit{Provide information for Google Play's Data safety section}. Play Console Help. \url{https://support.google.com/googleplay/android-developer/answer/10787469}
+\item OWASP Foundation. (2026). \textit{Mobile application security verification standard (MASVS)}. \url{https://mas.owasp.org/MASVS/}
+\item Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{Publicación en Google Play y cierre}. Guía de aplicación — Sesión 10. Desarrollo de Software II.
+\end{itemize}
+\end{document}

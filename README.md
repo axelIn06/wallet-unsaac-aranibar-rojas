@@ -1,3 +1,53 @@
+# Wallet UNSAAC · Sesión 10 · Publicación en Google Play y cierre (E4)
+
+[Informe LaTeX, PDF y capturas](informe/sesion-10/) · [Registros de verificación](evidencias/sesion-10/) · [Guía de publicación](docs/publicacion.md) · [Checklist E4](docs/checklist_publicacion.md) · [Manual de usuario](docs/manual_usuario.md) · [Manual técnico](docs/manual_tecnico.md) · [Guion de video](docs/guion_video.md) · [Póster](docs/poster.md) · [Política de privacidad](docs/politica_privacidad.md).
+
+La Sesión 10 cierra la Unidad Didáctica II y consolida el entregable integrador **E4** (`version: 10.0.0+10`, `applicationId: pe.edu.unsaac.wallet_unsaac`, `targetSdkVersion: 36`) con firma criptográfica de release, compilación ofuscada del **Android App Bundle (AAB)**, flavors aislados `dev`/`prod`, flujo de integración continua en GitHub Actions, activos gráficos para Google Play Console y documentación completa para la sustentación final.
+
+### Firma release, AAB y comandos reproducibles
+
+```bash
+# 1. Calidad previa a publicación
+flutter analyze --no-pub
+flutter test --no-pub
+python3 tool/secret_scan.py
+
+# 2. Compilar AAB firmado y ofuscado (flavor prod, requiere android/key.properties local)
+flutter build appbundle --release \
+  --flavor prod \
+  --obfuscate \
+  --split-debug-info=build/symbols
+
+# 3. Verificar firma criptográfica del AAB y APK
+jarsigner -verify -certs build/app/outputs/bundle/prodRelease/app-prod-release.aab
+apksigner verify --print-certs build/app/outputs/flutter-apk/app-prod-release.apk
+
+# 4. Compilar flavor dev aislado (applicationId: pe.edu.unsaac.wallet_unsaac.dev)
+flutter build apk --release --flavor dev
+```
+
+- **Artefactos verificados localmente (fuera de Git):**
+  - `build/app/outputs/bundle/prodRelease/app-prod-release.aab` (44 MB, `jar verified.`, firmado con certificado RSA 2048 `CN=Axel Barnaby Aranibar Rojas, OU=EPIIS, O=UNSAAC, L=Cusco, ST=Cusco, C=PE`).
+  - `build/app/outputs/flutter-apk/app-prod-release.apk` (53.1 MB, `versionCode=10`, `versionName=10.0.0`, `targetSdkVersion=36`).
+  - `build/app/outputs/flutter-apk/app-dev-release.apk` (56.8 MB, `pe.edu.unsaac.wallet_unsaac.dev`, `versionName=10.0.0-dev`).
+  - `build/symbols/` (`arm`, `arm64`, `x64`, excluidos de Git).
+- **Activos listos para Google Play Console:** [`store_assets/icon_512x512.png`](store_assets/icon_512x512.png), [`store_assets/feature_graphic_1024x500.png`](store_assets/feature_graphic_1024x500.png), [`docs/politica_privacidad.md`](docs/politica_privacidad.md) y capturas reales en [`informe/sesion-10/evidencias/`](informe/sesion-10/evidencias/).
+
+### Retos de ampliación y CI/CD
+
+1. **Reto 1 — Publicación pública controlada:** flujo documentado de pista interna → prueba cerrada → producción y tiempos de revisión en [`docs/publicacion.md`](docs/publicacion.md).
+2. **Reto 2 — Integración continua:** workflow [`.github/workflows/ci_release.yml`](.github/workflows/ci_release.yml) con `flutter analyze`, `flutter test --coverage`, `secret_scan.py`, compilación del AAB ofuscado y carga de artefactos/símbolos mediante `KEYSTORE_BASE64` y `KEY_PROPERTIES`.
+3. **Reto 3 — Flavors `dev` y `prod`:** configurados en `android/app/build.gradle.kts` con `applicationIdSuffix = ".dev"` e instalados simultáneamente en `emulator-5554` sin mezclar datos.
+
+### Checklist de publicación y brechas
+
+- [x] `versionCode` incrementado (`10.0.0+10`), keystore RSA 2048 generado, `android/key.properties` fuera de Git (`0` secretos en escaneo).
+- [x] AAB y APKs (`prod`/`dev`) compilados, firmados, ofuscados y verificados en el emulador Android (`133` pruebas en verde, `flutter analyze` limpio).
+- [x] Manual de usuario, manual técnico, guion de video (3–5 min), póster académico, política de privacidad y preparación de sustentación (7 preguntas).
+- [ ] **Paso manual en Google Play Console:** creación de ficha y subida del `app-prod-release.aab` a la **Pista de prueba interna** usando la cuenta de desarrollador del docente o del estudiante (ver guía paso a paso en [`docs/publicacion.md`](docs/publicacion.md) y [`docs/checklist_publicacion.md`](docs/checklist_publicacion.md)).
+
+---
+
 # Wallet UNSAAC · Sesión 09 · Pruebas, rendimiento y seguridad (D5)
 
 [Informe LaTeX, PDF y capturas](informe/sesion-09/) · [Registros de verificación](evidencias/sesion-09/) · [Informe de rendimiento](docs/informe_rendimiento.md) · [Reporte de cobertura](docs/cobertura.md) · [Auditoría de seguridad](docs/seguridad.md).

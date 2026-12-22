@@ -1,0 +1,3 @@
+package: name='pe.edu.unsaac.wallet_unsaac' versionCode='10' versionName='10.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+application-label:'Wallet UNSAAC'

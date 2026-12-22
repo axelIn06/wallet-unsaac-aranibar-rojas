@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+package:pe.edu.unsaac.wallet_unsaac
+package:pe.edu.unsaac.wallet_unsaac.dev
