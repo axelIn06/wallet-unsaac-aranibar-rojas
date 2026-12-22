@@ -27,6 +27,27 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   DashboardFilter _filter = const DashboardFilter();
+  WalletSummary? _lastSummary;
+  DashboardFilter? _lastFilter;
+  DashboardData? _cachedData;
+
+  DashboardData _dashboardFor(WalletSummary summary) {
+    if (_cachedData != null &&
+        _lastSummary == summary &&
+        _lastFilter == _filter) {
+      return _cachedData!;
+    }
+    final computed = DashboardCalculator.build(
+      summary,
+      type: _filter.type,
+      from: _filter.from,
+      to: _filter.to,
+    );
+    _lastSummary = summary;
+    _lastFilter = _filter;
+    _cachedData = computed;
+    return computed;
+  }
 
   Future<void> _pickRange() async {
     final now = DateTime.now();
@@ -67,7 +88,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             MovementsFailure(previous: MovementsReady(:final summary)) =>
               _DashboardView(
-                summary: summary,
+                data: _dashboardFor(summary),
                 filter: _filter,
                 onFilterChanged: (filter) => setState(() => _filter = filter),
                 onPickRange: _pickRange,
@@ -98,7 +119,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
             MovementsReady(:final summary) => _DashboardView(
-              summary: summary,
+              data: _dashboardFor(summary),
               filter: _filter,
               onFilterChanged: (filter) => setState(() => _filter = filter),
               onPickRange: _pickRange,
@@ -112,13 +133,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
 class _DashboardView extends StatelessWidget {
   const _DashboardView({
-    required this.summary,
+    required this.data,
     required this.filter,
     required this.onFilterChanged,
     required this.onPickRange,
   });
 
-  final WalletSummary summary;
+  final DashboardData data;
   final DashboardFilter filter;
   final ValueChanged<DashboardFilter> onFilterChanged;
   final VoidCallback onPickRange;
@@ -142,12 +163,6 @@ class _DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final data = DashboardCalculator.build(
-      summary,
-      type: filter.type,
-      from: filter.from,
-      to: filter.to,
-    );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

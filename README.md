@@ -1,3 +1,51 @@
+# Wallet UNSAAC · Sesión 09 · Pruebas, rendimiento y seguridad (D5)
+
+[Informe LaTeX, PDF y capturas](informe/sesion-09/) · [Registros de verificación](evidencias/sesion-09/) · [Informe de rendimiento](docs/informe_rendimiento.md) · [Reporte de cobertura](docs/cobertura.md) · [Auditoría de seguridad](docs/seguridad.md).
+
+Sobre la base de la Sesión 8, la Sesión 9 fortalece la calidad del producto (`version: 9.0.0+9`) mediante una pirámide de pruebas completa con `mocktail 1.0.5`, `bloc_test 10.0.0` e `integration_test`, medición de cobertura de líneas, perfilado real en modo `--profile` con Flutter DevTools, optimizaciones basadas en mediciones, compilación ofuscada y auditoría de reglas y secretos.
+
+### Pirámide de pruebas y resultados
+
+| Nivel | Archivos principales | Cantidad | Verificación |
+| --- | --- | ---: | --- |
+| Pruebas unitarias y de BLoC (`mocktail` + `bloc_test`) | `test/mocktail_auth_bloc_test.dart`, `test/mocktail_weather_bloc_test.dart`, `test/dashboard_edge_test.dart`, `test/weather_failure_messages_test.dart`, `test/dashboard_benchmark_test.dart` + base S8 | **133** | `+133: All tests passed!` |
+| Prueba de integración E2E (dispositivo/emulador) | `integration_test/app_test.dart` | **1** | Aprobada en `emulator-5554` (`Medium_Phone_API_36.1`) |
+| Reglas de Firestore automatizadas (Reto 1) | `rules_test/firestore.rules.test.mjs` (`@firebase/rules-unit-testing`) y `tool/test_firestore_rules.py` | **4 suites / 18 aserciones** | Lectura propia, aislamiento entre usuarios, anónimo y datos inválidos |
+| Análisis estático | `flutter analyze --no-pub` | — | `No issues found!` |
+
+### Cobertura y comandos reproducibles
+
+```bash
+flutter analyze --no-pub
+flutter test --no-pub --coverage
+python3 tool/coverage_summary.py coverage/lcov.info
+flutter test integration_test/app_test.dart -d emulator-5554
+python3 tool/secret_scan.py
+# Alternativa con gitleaks:
+# gitleaks detect --source . --verbose
+# Reglas automatizadas con emulador de Firestore (Reto 1):
+# cd rules_test && npm install && npm run test:emulators
+```
+
+- **Cobertura total:** **1 756 / 2 069 líneas (84.9 %)** en 52 archivos (`dashboard_data.dart` 99.2 %, `weather_failure.dart` 100 %, `wallet_router.dart` 95.3 %, `auth_bloc.dart` 92.7 %). Ver detalle y exclusiones justificadas en [`docs/cobertura.md`](docs/cobertura.md).
+
+### Rendimiento, benchmark y optimizaciones
+
+- **Perfilado `--profile` (`Medium_Phone_API_36.1`, Impeller OpenGLES):** Flutter DevTools registra **58 FPS promedio**; el hilo UI promedia **1.21 ms** (`BUILD` **0.09 ms**, `LAYOUT` **0.07 ms**, `PAINT` **0.20 ms**); el desplazamiento sobre gráficas con `RepaintBoundary` promedia **1.6 ms Raster / 0.5 ms UI**.
+- **Optimización aplicada:** memoización de `DashboardCalculator.build` por `(summary, filter)` en `_DashboardPageState`, preservando `RepaintBoundary` en las tres gráficas.
+- **Benchmark Reto 2 (`test/dashboard_benchmark_test.dart`):**
+  - `1 000` movimientos: síncrono **2.845 ms** vs `compute` **13.086 ms** (no conviene `compute`).
+  - `10 000` movimientos: síncrono **11.585 ms** vs `compute` **11.102 ms** (umbral de equilibrio).
+- Detalle completo en [`docs/informe_rendimiento.md`](docs/informe_rendimiento.md).
+
+### Seguridad, ofuscación y hallazgos de revisión por pares
+
+- **Ofuscación verificada:** `flutter build apk --release --obfuscate --split-debug-info=build/symbols` generó `app-release.apk` (53.1 MB) y símbolos `arm`, `arm64` y `x64` excluidos de Git.
+- **Escaneo de secretos (Reto 3):** `python3 tool/secret_scan.py` reportó **0 archivos sensibles** y **0 secretos expuestos** en el árbol actual y en todo el historial Git.
+- **Hallazgos priorizados corregidos (revisión por pares):** (P1) endurecimiento explícito de `.gitignore` para `android/keystore/`, `android/key.properties` y `build/symbols/`; (P2) incorporación de `Key` estables (`login_email`, `login_password`, `login_submit`) en `AuthForm`; (P3) memoización del cálculo del Panel en `_DashboardPageState`. Ver [`docs/seguridad.md`](docs/seguridad.md).
+
+---
+
 # Wallet UNSAAC · Sesión 08 · Panel, gráficas y avance del proyecto (D4 / E3)
 
 [Informe LaTeX, PDF y capturas](informe/sesion-08/) · [Registros de verificación](evidencias/sesion-08/).

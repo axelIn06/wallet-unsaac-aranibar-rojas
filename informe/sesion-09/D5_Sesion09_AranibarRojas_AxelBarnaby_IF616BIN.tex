@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,tabularx,booktabs,array,caption,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[letterpaper,left=20mm,right=20mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vino}{HTML}{7A1F2B}
+\definecolor{titulo}{HTML}{551620}
+\definecolor{rosa}{HTML}{F5EDEE}
+\definecolor{borde}{HTML}{D6C3C7}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\Large\bfseries\color{titulo}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection.}{.4em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\color{vino}UNSAAC · Ingeniería Informática y de Sistemas}
+\fancyfoot[L]{\small Desarrollo de Software II · IF616BIN}
+\fancyfoot[R]{\small Sesión 9 (D5) · Página \thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\tabla}[2]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vino}}p{.28\linewidth}X@{}}\toprule\rowcolor{rosa}#1\\\midrule #2\bottomrule\end{tabularx}\par}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\captura}[2][13.8cm]{\fboxsep=2.5pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[height=#1,width=.46\linewidth,keepaspectratio]{#2}}}
+\newcommand{\capturaancha}[2][.95\linewidth]{\fboxsep=2.5pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[width=#1,keepaspectratio]{#2}}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+
+\begin{titlepage}\centering
+{\color{vino}\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[4pt]
+\small FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{5mm}
+\includegraphics[height=2.1cm]{evidencias/insignia.png}\hspace{1.2cm}\includegraphics[height=2.1cm]{evidencias/escuela.jpg}\par
+\vfill
+{\LARGE\bfseries\color{titulo} DESARROLLO DE SOFTWARE II\par}
+Código IF616BIN — Semestre Académico 2026-II\par
+\vspace{6mm}
+{\large\bfseries\color{titulo} INFORME DE PRÁCTICA — SESIÓN 9\par}
+{\Large\bfseries\color{titulo} Pruebas, rendimiento y seguridad\\Wallet UNSAAC\par}
+\vspace{4mm}
+Segunda Unidad Didáctica · Integración con servicios web y APIs, pruebas, optimización y publicación\\
+Sesión 9 · lunes 14 de diciembre de 2026\par
+\vfill
+\raggedright
+\tabla{Asignatura & Desarrollo de Software II}{Código & IF616BIN\\Unidad / sesión & Unidad II — Sesión 9\\Producto & Suite de pruebas (\cmd{mocktail}, \cmd{bloc\_test}, \cmd{integration\_test}), cobertura, perfilado \cmd{{-}{-}profile} y auditoría de seguridad\\Evaluación & D5: suite, cobertura, informe de rendimiento y checklist de seguridad\\Modalidad & Individual · taller guiado, tres retos y revisión por pares\\Docente & Mtro. Ing. Yover Collantes Valer\\Estudiante & Axel Barnaby Aranibar Rojas · 220547\\}
+\vfill\centering Escuela Profesional de Ingeniería Informática y de Sistemas\\Semestre Académico 2026-II · Cusco, Perú
+\end{titlepage}
+
+\section{Datos generales}
+\tabla{Campo & Evidencia}{Estudiante & Axel Barnaby Aranibar Rojas · 220547\\Asignatura & Desarrollo de Software II · IF616BIN\\Docente & Mtro. Ing. Yover Collantes Valer\\Unidad y sesión & Segunda unidad · sesión 9\\Fecha del informe & 22 de diciembre de 2026\\Entrega & D5 (rama \ruta{sesion-09}, versión \cmd{9.0.0+9})\\}
+\url{https://github.com/axelIn06/wallet-unsaac-aranibar-rojas/tree/sesion-09}
+
+\section{Resumen del trabajo}
+Sobre la base verificada de la Sesión 8, se diseñó y ejecutó la estrategia integral de calidad previa a la publicación de \textbf{Wallet UNSAAC} (\cmd{version: 9.0.0+9}). En primer lugar, se añadieron \cmd{mocktail 1.0.5} e \cmd{integration\_test} como dependencias de desarrollo y se amplió la suite de pruebas a \textbf{133 pruebas unitarias y de widget} (+15 respecto a S8) más \textbf{1 prueba de integración de extremo a extremo} ejecutada realmente sobre el emulador Android \textbf{Medium Phone API 36.1} (\ruta{emulator-5554}).
+
+En segundo lugar, se generó el reporte de cobertura con \cmd{flutter test {-}{-}coverage}, alcanzando \textbf{84.9\,\%} de líneas cubiertas (\textbf{1\,756 / 2\,069} líneas en 52 archivos), y se perfiló el flujo crítico en modo \cmd{{-}{-}profile} utilizando \textbf{Flutter DevTools → Performance}, \textbf{Flutter Performance Overlay} y métricas directas del \textbf{Dart VM Service Timeline}. A partir de estas mediciones se aplicó memoización del cálculo del Panel en \cmd{\_DashboardPageState} y se validó cuantitativamente cuándo conviene o no emplear \cmd{compute}. Finalmente, se ejecutó la compilación ofuscada con separación de símbolos (\cmd{{-}{-}obfuscate {-}{-}split-debug-info=build/symbols}), se completaron los tres retos de ampliación (pruebas automatizadas de reglas de Firestore, benchmark de 1\,000 y 10\,000 movimientos, y escaneo de secretos en árbol e historial Git) y se cerró la auditoría de seguridad con tres hallazgos priorizados.
+
+\section{Entorno y verificaciones ejecutadas}
+\subsection{Versiones y herramientas}
+Flutter 3.41.6, Dart 3.11.4, \cmd{flutter\_bloc 9.1.1}, \cmd{bloc\_test 10.0.0}, \cmd{mocktail 1.0.5}, \cmd{integration\_test}, \cmd{fl\_chart 1.3.2}, \cmd{go\_router 17.5.0}, Android Emulator \textbf{Medium Phone API 36.1} (\cmd{sdk gphone64 arm64}, resolución $1080 \times 2400$, motor \textbf{Impeller OpenGLES}) y \textbf{Flutter DevTools}.
+
+\subsection{Resultados de verificación}
+\tabla{Comando & Resultado verificado}{\cmd{flutter analyze {-}{-}no-pub} & Análisis estático limpio: \cmd{No issues found!} (1.2\,s).\\\cmd{flutter test {-}{-}no-pub {-}{-}coverage} & \cmd{+133: All tests passed!} (118 base S8 + 15 nuevas de mocks, casos límite y benchmark).\\\cmd{python3 tool/coverage\_summary.py} & \textbf{1\,756 / 2\,069 líneas (84.9\,\%)} en 52 archivos de \ruta{lib/}.\\\cmd{flutter test integration\_test/app\_test.dart -d emulator-5554} & \cmd{+1: All tests passed!} sobre emulador Android real (acceso $\to$ billetera $\to$ panel y filtros).\\\cmd{flutter build apk {-}{-}release {-}{-}obfuscate {-}{-}split-debug-info=build/symbols} & Compilación exitosa de \ruta{app-release.apk} (53.1\,MB) y símbolos \cmd{arm}, \cmd{arm64} y \cmd{x64} en \ruta{build/symbols/}.\\\cmd{python3 tool/secret\_scan.py} & \textbf{0} archivos sensibles y \textbf{0} secretos en árbol actual e historial completo de Git.\\}
+
+\section{Pirámide de pruebas y reporte de cobertura}
+\subsection{Pruebas nuevas con \texttt{mocktail}, casos límite e integración}
+\begin{itemize}
+\item \textbf{\ruta{test/mocktail_auth_bloc_test.dart} (4 pruebas):} simula \cmd{AuthRepository} con \cmd{mocktail} para verificar inicio de sesión exitoso, error de credenciales inválidas, restauración de sesión desde el \textit{stream} \cmd{authStateChanges()} y cierre de sesión, comprobando con \cmd{verify(...).called(1)} la invocación exacta sin tocar Firebase.
+\item \textbf{\ruta{test/mocktail_weather_bloc_test.dart} (3 pruebas):} simula \cmd{WeatherRepository} en escenario de éxito, fallo por \textit{timeout} y conservación de caché ante error de red sin realizar peticiones HTTP a Open-Meteo.
+\item \textbf{\ruta{test/dashboard_edge_test.dart} (4 pruebas):} cubre filtro sin coincidencias (panel vacío y saldo cero), saldo negativo cuando egresos superan ingresos, comparación mensual sin división por cero cuando el mes previo tiene 0 egresos, y escapado RFC-4180 del exportador CSV verificando que no exponga descripciones privadas.
+\item \textbf{\ruta{test/weather_failure_messages_test.dart} (3 pruebas):} asegura que todos los valores de \cmd{WeatherFailureReason} poseen mensaje estable no vacío, que los motivos \cmd{network} y \cmd{timeout} conservan sus textos exactos y que \cmd{WeatherException.toString()} incluye motivo y detalle.
+\item \textbf{\ruta{integration_test/app_test.dart} (1 prueba E2E real):} ejecutada sobre \ruta{emulator-5554}, valida el flujo crítico completo: abrir la aplicación, autenticar con \ruta{estudiante@unsaac.edu.pe}, comprobar \textit{«Saldo disponible»}, navegar a \textit{Panel}, desplazarse por las tres gráficas y aplicar el filtro \textit{«Egresos»}.
+\end{itemize}
+
+\subsection{Análisis de cobertura (\ruta{docs/cobertura.md})}
+\tabla{Módulo / archivo & Cobertura medida y evaluación}{dashboard\_data.dart & \textbf{99.2\,\%} (128/129): dominio financiero, filtros, líneas, comparación y CSV.\\weather\_failure.dart y weather\_card.dart & \textbf{100.0\,\%} (11/11 y 84/84): taxonomía de errores y tarjeta visual de clima.\\movement.dart y wallet\_summary.dart & \textbf{100.0\,\%} (25/25 y 10/10): entidades núcleo y cálculos de saldo.\\wallet\_router.dart y auth\_form.dart & \textbf{95.3\,\%} y \textbf{94.9\,\%}: redirecciones, ramas y validaciones de acceso.\\movements\_bloc.dart y auth\_bloc.dart & \textbf{94.3\,\%} y \textbf{92.7\,\%}: máquinas de estados de billetera y sesión.\\Exclusiones justificadas & \ruta{firebase_auth_repository.dart} (21.8\,\%) y \ruta{firestore_wallet_repository.dart} (25.3\,\%) son adaptadores de SDK nativos cubiertos por pruebas de emulador y reglas; \ruta{ledger_page.dart} (2.3\,\%) es vista auxiliar sin lógica propia.\\}
+
+\clearpage
+\section{Perfilado en modo \texttt{{-}{-}profile} y evidencias visuales}
+La aplicación se compiló y desplegó con \cmd{flutter run {-}{-}profile -d emulator-5554} (\ruta{app-profile.apk}, 35.6\,MB) bajo motor \textbf{Impeller OpenGLES}. Se recorrió el flujo completo desde el acceso hasta el Panel con cambios repetidos de filtros (\textit{Todos}, \textit{Egresos}, \textit{Ingresos}) y desplazamientos sobre las tres gráficas.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[14.2cm]{evidencias/01_login_profile.png}\hfill
+\captura[14.2cm]{evidencias/02_home_profile.png}
+\captionof{figure}{Ejecución real en modo \cmd{{-}{-}profile} sobre \cmd{Medium\_Phone\_API\_36.1}. Izquierda: pantalla de acceso con claves semánticas estables (\cmd{login\_email}, \cmd{login\_password}, \cmd{login\_submit}). Derecha: pantalla principal de la billetera con saldo, búsqueda, filtros y lista de movimientos.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/03_panel_todos_profile.png}\hfill
+\captura[15.2cm]{evidencias/04_panel_barras_linea_profile.png}
+\captionof{figure}{Flujo perfilado en la pestaña Panel (modo \cmd{{-}{-}profile}). Izquierda: vista superior con filtro «Todos», indicadores agregados y gráfico circular por categoría. Derecha: desplazamiento vertical hacia el gráfico de barras mensual y la curva de saldo acumulado diario.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[15.2cm]{evidencias/05_panel_egresos_profile.png}\hfill
+\captura[15.2cm]{evidencias/06_panel_ingresos_profile.png}
+\captionof{figure}{Interacción de filtros en vivo durante el perfilado. Izquierda: filtro «Egresos» activo mostrando saldo negativo (\cmd{-S/ 495.40}) y 4 movimientos. Derecha: filtro «Ingresos» activo mostrando \cmd{S/ 1,770.00} en 3 movimientos y recalibración inmediata del gráfico circular.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Informe de rendimiento, DevTools y optimizaciones (\ruta{docs/informe_rendimiento.md})}
+\subsection{Métricas de frames en Dart VM Service Timeline y Flutter DevTools}
+Durante la sesión de perfilado se capturaron \textbf{32\,544 eventos de timeline} correspondientes a \textbf{344 frames} en el emulador Android:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}\toprule
+\rowcolor{rosa}\textbf{Métrica} & \textbf{N} & \textbf{Prom.} & \textbf{P50} & \textbf{P90} & \textbf{P95} & \textbf{Máx.} & \textbf{>16.7\,ms}\\\midrule
+\cmd{Animator::BeginFrame} (UI) & 344 & \textbf{1.21\,ms} & 0.84 & 2.11 & 2.67 & 21.65 & 1 (0.3\,\%)\\
+\cmd{BUILD} (widgets) & 480 & \textbf{0.09\,ms} & 0.05 & 0.17 & 0.22 & 5.70 & 0 (0.0\,\%)\\
+\cmd{LAYOUT} (maquetación) & 341 & \textbf{0.07\,ms} & 0.00 & 0.14 & 0.26 & 7.25 & 0 (0.0\,\%)\\
+\cmd{PAINT} (comandos) & 341 & \textbf{0.20\,ms} & 0.16 & 0.45 & 0.61 & 3.19 & 0 (0.0\,\%)\\
+\cmd{Rasterizer::DoDraw} (GPU) & 341 & \textbf{4.93\,ms} & 1.81 & 16.42 & 17.47 & 62.85 & 33 (9.7\,\%)\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\capturaancha[.86\linewidth]{evidencias/10_devtools_performance.png}
+\captionof{figure}{Captura real de \textbf{Flutter DevTools → Performance} conectado al emulador \cmd{arm64 (64 bit) android} en modo \cmd{{-}{-}profile}. Se observa el motor \textbf{Impeller}, línea objetivo de \textbf{60 FPS}, promedio sostenido de \textbf{58 FPS} y tiempos de frame UI/Raster por debajo de 7\,ms.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\subsection{Performance Overlay en vivo y optimizaciones aplicadas}
+Con base en las mediciones, se aplicaron dos criterios concretos sin sobre-optimizar a ciegas:
+\begin{enumerate}
+\item \textbf{Memoización en \cmd{\_DashboardPageState}:} se reemplazó la invocación repetida de \cmd{DashboardCalculator.build} dentro de \cmd{\_DashboardView.build()} por un caché controlado \cmd{\_dashboardFor(summary)} indexado por igualdad de \cmd{(\_lastSummary, \_lastFilter)}. Como resultado, la fase \cmd{BUILD} promedia \textbf{0.09\,ms} (P95 = 0.22\,ms) y el hilo UI presenta apenas 1 frame > 16.67\,ms en 344 muestras.
+\item \textbf{Aislamiento de repintado (\cmd{RepaintBoundary}) y \cmd{const}:} las tres gráficas de \cmd{fl\_chart} permanecen envueltas en \cmd{RepaintBoundary}, logrando en desplazamiento continuo \textbf{Raster prom. 1.6\,ms (máx. 5.5\,ms)} y \textbf{UI prom. 0.5\,ms (máx. 3.2\,ms)}. Los picos iniciales de rasterización (máx. 62.5\,ms al cambiar filtro por primera vez) corresponden a la compilación inicial de shaders en el emulador gráfico por software (\cmd{gfxstream}).
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captura[13.8cm]{evidencias/07_panel_perf_overlay.png}\hfill
+\captura[13.8cm]{evidencias/08_panel_graficas_perf_overlay.png}
+\captionof{figure}{Flutter Performance Overlay activo en modo \cmd{{-}{-}profile}. Izquierda: transición inicial al cambiar filtro en el Panel (\cmd{Raster avg 6.6 ms}, \cmd{UI avg 0.9 ms}). Derecha: desplazamiento sobre las gráficas de barras y línea aisladas con \cmd{RepaintBoundary} (\cmd{Raster max 5.5 ms, avg 1.6 ms}; \cmd{UI max 3.2 ms, avg 0.5 ms}).}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\fboxsep=2.5pt\fboxrule=0.6pt\fcolorbox{borde}{white}{\includegraphics[height=15.0cm,keepaspectratio]{evidencias/09_home_clima_overlay.png}}
+\captionof{figure}{Flutter Performance Overlay en la pantalla Inicio al desplazarse hacia las tarjetas REST de Clima en Cusco y Tipo de cambio referencial: \cmd{Raster max 6.9 ms/frame, avg 1.6 ms/frame} y \cmd{UI max 1.8 ms/frame, avg 0.7 ms/frame}, sin caídas de cuadros.}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Seguridad, ofuscación y revisión por pares (\ruta{docs/seguridad.md})}
+\subsection{Checklist de seguridad (Firebase Security Checklist y OWASP MASVS)}
+\tabla{Control de seguridad & Estado y evidencia verificada}{Aislamiento por \texttt{uid} en Firestore & \textbf{Cumple.} \ruta{firestore.rules} exige \cmd{request.auth != null \&\& request.auth.uid == uid} en \cmd{users/\{uid\}/transactions/\{id\}}; sin reglas en modo prueba.\\Validación de esquema en servidor & \textbf{Cumple.} Función \cmd{valid(d)} controla 9 campos exactos (\cmd{hasAll}/\cmd{hasOnly}), \cmd{amount > 0}, \cmd{type in ['income','expense']} e inmutabilidad de \cmd{createdAt}/\cmd{createdBy}.\\Secretos y \texttt{{-}{-}dart-define} & \textbf{Cumple.} \ruta{lib/core/config/api_config.dart} lee URLs y claves solo por \cmd{String.fromEnvironment}; \ruta{.gitignore} excluye \ruta{google-services.json}, \ruta{android/key.properties}, \ruta{android/keystore/}, \ruta{*.jks} y \ruta{build/symbols/}.\\Ofuscación y símbolos (Paso 12) & \textbf{Cumple.} Compilación verificada con \cmd{flutter build apk {-}{-}release {-}{-}obfuscate {-}{-}split-debug-info=build/symbols}, generando 3 archivos \cmd{.symbols} (arm, arm64, x64) fuera de Git. La ofuscación protege el cliente pero no reemplaza las reglas del servidor.\\Privacidad en logs y CSV & \textbf{Cumple.} Sin tokens ni contraseñas en consola; \cmd{DashboardCsvExporter} solo exporta totales por categoría.\\}
+
+\subsection{Revisión por pares y hallazgos priorizados (Paso 14)}
+Tras la revisión cruzada de pruebas, cobertura, rendimiento y seguridad se priorizaron y resolvieron tres hallazgos siguiendo la jerarquía de riesgo (seguridad $\to$ estabilidad de pruebas $\to$ rendimiento):
+\tabla{Prioridad y hallazgo & Corrección aplicada}{P1 (Alta · Seguridad) & \ruta{.gitignore} no listaba explícitamente \ruta{android/keystore/}, \ruta{android/key.properties} ni \ruta{build/symbols/}. \textbf{Corregido:} agregadas las reglas explícitas y el escáner automatizado \ruta{tool/secret_scan.py}.\\P2 (Media · Pruebas) & \cmd{AuthForm} carecía de claves semánticas estables, dificultando la prueba E2E. \textbf{Corregido:} añadidas \cmd{Key('login\_email')}, \cmd{Key('login\_password')} y \cmd{Key('login\_submit')} verificadas en \ruta{integration_test/app_test.dart}.\\P3 (Media · Rendimiento) & \cmd{\_DashboardView} recalculaba \cmd{DashboardCalculator.build} en cada \cmd{build()}. \textbf{Corregido:} memoización en \cmd{\_DashboardPageState} validada en \cmd{{-}{-}profile} (\cmd{BUILD} promedio 0.09\,ms).\\}
+
+\section{Retos de ampliación}
+\subsection{Reto 1 — Pruebas de reglas automatizadas (avanzado)}
+Se configuró el proyecto \ruta{rules_test/} (\ruta{package.json} y \ruta{firestore.rules.test.mjs}) con \ruta{@firebase/rules-unit-testing} para ejecutar cuatro pruebas contra el emulador de Firestore sin tocar producción: (1) creación y lectura del propio movimiento por \cmd{alice}, (2) bloqueo de lectura/edición/borrado cruzado por \cmd{bob}, (3) rechazo de acceso anónimo y (4) rechazo de datos inválidos (\cmd{amount <= 0}, tipo desconocido y suplantación de \cmd{createdBy}). Se verificó su sintaxis con \cmd{node {-}{-}check} y se integró el comando en \ruta{README.md}. Frente a la prueba manual en consola, las pruebas automatizadas son repetibles en segundos, no ensucian datos reales y previenen regresiones antes de cada despliegue.
+
+\subsection{Reto 2 — Benchmark de cálculo del panel (intermedio)}
+Se implementó \ruta{test/dashboard_benchmark_test.dart} generando \textbf{1\,000} y \textbf{10\,000} movimientos sintéticos y midiendo \cmd{DashboardCalculator.build} en ejecución síncrona (promedio de 10 corridas tras \textit{warm-up}) frente a \cmd{compute(...)} en un \textit{Isolate}:
+\tabla{Volumen de datos & Medición real y decisión técnica}{1\,000 movimientos & Síncrono: \textbf{2.845\,ms} vs \cmd{compute}: \textbf{13.086\,ms}. \textbf{Decisión:} no usar \cmd{compute}; el costo de serialización y arranque del \textit{Isolate} ($\approx 10$\,ms) lo vuelve 4.6 veces más lento.\\10\,000 movimientos & Síncrono: \textbf{11.585\,ms} vs \cmd{compute}: \textbf{11.102\,ms}. \textbf{Decisión:} punto de equilibrio cerca del presupuesto de 16.67\,ms; mantener cálculo síncrono memoizado mientras el usuario tenga $< 10\,000$ registros y activar \cmd{compute} solo si se supera ese umbral.\\}
+
+\subsection{Reto 3 — Escaneo de secretos (intermedio)}
+Se desarrolló y ejecutó \ruta{tool/secret_scan.py} (y se documentó su equivalente \cmd{gitleaks detect {-}{-}source . {-}{-}verbose} en \ruta{README.md}) inspeccionando archivos rastreados y el historial completo de commits (\cmd{git log {-}{-}all -p}) contra patrones de llaves de Google (\cmd{AIza...}), claves privadas PEM, tokens AWS/GitHub/Slack y archivos prohibidos (\ruta{.jks}, \ruta{key.properties}, \ruta{google-services.json}). El resultado fue \textbf{0 hallazgos reales} tanto en el árbol actual como en el historial, identificando únicamente el valor ficticio documentado de \cmd{AUTH\_EMULATOR} en \ruta{lib/main.dart:46}.
+
+\section{Verificación de la entrega (Lista de D5)}
+\tabla{Criterio de D5 & Evidencia verificada}{Suite de pruebas & \textbf{133} pruebas unitarias/widget aprobadas (supera las 89 de referencia).\\Prueba de integración & \ruta{integration_test/app_test.dart} aprobada en emulador Android \ruta{emulator-5554}.\\Cobertura & \textbf{84.9\,\%} (1\,756 / 2\,069 líneas) documentada en \ruta{docs/cobertura.md}.\\Informe de rendimiento & \ruta{docs/informe_rendimiento.md} con 10 capturas reales (emulador, Overlay y DevTools).\\Seguridad y ofuscación & \ruta{docs/seguridad.md}, \ruta{firestore.rules}, escaneo limpio y APK ofuscado con símbolos.\\Revisión por pares y README & 3 hallazgos priorizados resueltos y \ruta{README.md} actualizado en rama \ruta{sesion-09}.\\}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Declaro que utilicé herramientas de asistencia de IA (Antigravity) para consulta de documentación, revisión de errores, estructuración de pruebas y maquetación del informe en \LaTeX. Las decisiones de diseño, la transcripción y ajuste del código, las verificaciones en el emulador Android y la explicación son propias. Puedo defender cualquier línea del repositorio.
+
+\begin{center}
+\vspace{4mm}
+\includegraphics[width=3.2cm,height=1.15cm,keepaspectratio]{evidencias/firma-estudiante.png}\\[-1pt]
+\textbf{Axel Barnaby Aranibar Rojas}\\[-1pt]
+{\small Estudiante · Código 220547}
+\end{center}
+
+\section{Referencias}
+\begin{itemize}
+\item Angelov, F. (2025a). \textit{bloc\_test} (Versión 10.0.0) [Software]. \url{https://pub.dev/packages/bloc_test}
+\item Angelov, F. (2025b). \textit{flutter\_bloc} (Versión 9.1.1) [Software]. \url{https://pub.dev/packages/flutter_bloc}
+\item Angelov, F. (2026). \textit{mocktail} (Versión 1.0.5) [Software]. \url{https://pub.dev/packages/mocktail}
+\item Flutter Team. (2026a). \textit{DevTools performance view}. \url{https://docs.flutter.dev/tools/devtools/performance}
+\item Flutter Team. (2026b). \textit{Integration testing}. \url{https://docs.flutter.dev/testing/integration-tests}
+\item Flutter Team. (2026c). \textit{Isolates}. \url{https://docs.flutter.dev/perf/isolates}
+\item Flutter Team. (2026d). \textit{Obfuscate Dart code}. \url{https://docs.flutter.dev/deployment/obfuscate}
+\item Flutter Team. (2026e). \textit{Performance best practices}. \url{https://docs.flutter.dev/perf/best-practices}
+\item Flutter Team. (2026f). \textit{RepaintBoundary class}. \url{https://api.flutter.dev/flutter/widgets/RepaintBoundary-class.html}
+\item Google. (2026). \textit{Firebase security checklist}. \url{https://firebase.google.com/support/guides/security-checklist}
+\item OWASP Foundation. (2026). \textit{Mobile application security verification standard (MASVS)}. \url{https://mas.owasp.org/MASVS/}
+\item Universidad Nacional de San Antonio Abad del Cusco. (2026). \textit{Pruebas, rendimiento y seguridad}. Guía de aplicación — Sesión 9. Desarrollo de Software II.
+\end{itemize}
+\end{document}

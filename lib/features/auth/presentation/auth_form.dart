@@ -99,6 +99,7 @@ class _AuthFormState extends State<AuthForm> {
                           ),
                         const SizedBox(height: 20),
                         TextFormField(
+                          key: const Key('login_email'),
                           controller: _email,
                           keyboardType: TextInputType.emailAddress,
                           autocorrect: false,
@@ -109,6 +110,7 @@ class _AuthFormState extends State<AuthForm> {
                         ),
                         if (mode != _FormMode.reset)
                           TextFormField(
+                            key: const Key('login_password'),
                             controller: _password,
                             obscureText: true,
                             enableSuggestions: false,
@@ -132,6 +134,7 @@ class _AuthFormState extends State<AuthForm> {
                           ),
                         const SizedBox(height: 16),
                         FilledButton(
+                          key: const Key('login_submit'),
                           onPressed: busy ? null : submit,
                           child: busy
                               ? const SizedBox.square(

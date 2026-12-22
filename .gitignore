@@ -47,6 +47,9 @@ app.*.map.json
 # Archivos locales de Firebase y firma de Android
 google-services.json
 key.properties
+android/key.properties
+android/keystore/
+build/symbols/
 *.jks
 *.keystore
 serviceAccountKey.json
@@ -54,3 +57,4 @@ serviceAccountKey.json
 .firebase/
 firebase-debug*.log
 ui-debug.log
+rules_test/node_modules/

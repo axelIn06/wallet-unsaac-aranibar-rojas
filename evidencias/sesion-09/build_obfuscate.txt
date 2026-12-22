@@ -1,0 +1,12 @@
+Running Gradle task 'assembleRelease'...                        
+Expected to find fonts for (packages/cupertino_icons/CupertinoIcons, MaterialIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 7832 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                           71.5s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (53.1MB)
+-rw-r--r--@ 1 axel  staff    51M Dec 22 11:58 build/app/outputs/flutter-apk/app-release.apk
+
+build/symbols/:
+total 18608
+-rw-r--r--@ 1 axel  staff   2.7M Dec 22 11:57 app.android-arm.symbols
+-rw-r--r--@ 1 axel  staff   3.2M Dec 22 11:57 app.android-arm64.symbols
+-rw-r--r--@ 1 axel  staff   3.2M Dec 22 11:57 app.android-x64.symbols

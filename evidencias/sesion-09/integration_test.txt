@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/Guia2daUnidad/Guia09/Entrega/wallet_unsaac/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                          
+Running Gradle task 'assembleDebug'...                             52.2s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          432ms
+00:00 +0: flujo crítico de acceso, billetera y panel con gráficas
+00:03 +1: (tearDownAll)
+00:04 +1: All tests passed!
